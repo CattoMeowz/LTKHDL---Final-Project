@@ -1,4 +1,4 @@
-"""Script to download the Kaggle dataset into data/raw/.
+r"""Script to download the Kaggle dataset into data/raw/.
 Dataset: https://www.kaggle.com/datasets/asaniczka/data-science-job-postings-and-skills
 
 Prerequisites:
