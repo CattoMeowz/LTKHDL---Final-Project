@@ -3,7 +3,7 @@
 ## 1. Thành Viên Nhóm
 | Họ và Tên | MSSV | Vai trò | Email / GitHub |
 |---|---|---|---|
-| **Nguyễn Lê Anh Tuấn** | **24120153** | **Nhóm trưởng** (Q5 Non-ML, Q6 ML, Kiến trúc hệ thống) | |
+| **Nguyễn Lê Anh Tuấn** | **24120153** | Thành viên (Q5 Non-ML, Q6 ML, Kiến trúc hệ thống) | |
 | **Võ Hoàng Phúc** | **24120123** | Thành viên (Q1 Non-ML, Q2 ML, Mục 3.1 Data Collection) | |
 | **Nguyễn Đức Duy Tân** | **24120135** | Thành viên (Q3 Non-ML, Q4 Non-ML, Mục 3.2 Data Exploration) | |
 
