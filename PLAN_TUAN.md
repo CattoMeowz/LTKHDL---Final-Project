@@ -189,3 +189,4 @@ print(f"Train: {len(X_train)} rows, {df_ml.iloc[train_idx]['company'].nunique()}
 print(f"Test:  {len(X_test)} rows,  {df_ml.iloc[test_idx]['company'].nunique()} companies")
 print("Label distribution (train):", y_train.value_counts(normalize=True).round(3).to_dict())
 ```
+
