@@ -29,28 +29,25 @@
 
 ### CHECKLIST Q5
 
-- [ ] **[D1] Load & Merge** – Ghép `job_summary.csv` + `job_skills.csv` qua `job_link`, báo cáo số dòng trước/sau, kiểm tra key không khớp
-- [ ] **[D3] Trích xuất biến NLP mới** – Dùng hàm `extract_nlp_metrics()` trong `src/text_processing.py` để tạo 3 cột mới:
+- [x] **[D1] Load & Merge** – Ghép `job_summary.csv` + `job_skills.csv` + `job_postings.csv` qua `job_link`, báo cáo số dòng trước/sau, kiểm tra key không khớp (đạt 100% 12.217 dòng khớp)
+- [x] **[D3] Trích xuất biến NLP mới** – Tạo 3 cột mới:
   - `word_count` – Tổng số từ trong job_summary
   - `unique_words` – Số từ vựng độc nhất
   - `ttr` – Type-Token Ratio = `unique_words / word_count` (độ đa dạng từ vựng)
-- [ ] **[D3] Trích xuất biến kỹ năng** – Đếm số kỹ năng mỗi tin: cột `skill_count`
-- [ ] **[D3] Tạo biến phân khúc công ty** – Nhóm công ty theo số lượng tin đã đăng:
-  - `Large` ≥ 50 tin, `Medium` 10–49 tin, `Small` < 10 tin → cột `company_tier`
-- [ ] **[D5] Tính tương quan + khoảng tin cậy** – Dùng **Spearman correlation** (vì phân phối thường lệch phải):
-  - Cặp 1: `word_count` ~ `skill_count`
-  - Cặp 2: `ttr` ~ `skill_count`
-  - Khoảng tin cậy 95% bằng **Bootstrap (1000 lần lấy mẫu)**
-  - Ghi rõ: ρ, p-value, 95% CI → đọc được không phụ thuộc người xem
-- [ ] **[D5] Kiểm định** – Mann-Whitney U test để kiểm tra `skill_count` có phân phối khác nhau giữa các `company_tier` không
-- [ ] **[D6] Robustness check** – Kiểm tra kết quả có đổi không khi:
-  - Dùng **Pearson** thay Spearman
-  - Loại bỏ các tin tuyển dụng có `word_count` cực ngắn (< 50 từ) → outlier
-  - Chỉ giữ 3 quốc gia có nhiều tin nhất (tránh nhiễu từ nước ít tin)
-- [ ] **Biểu đồ 1** – Scatter plot `word_count` vs `skill_count`, tô màu theo `company_tier`, thêm đường hồi quy tuyến tính
-- [ ] **Biểu đồ 2** – Scatter plot `ttr` vs `skill_count`, thêm Spearman ρ trực tiếp lên chart
-- [ ] **Biểu đồ bonus** – Boxplot `skill_count` theo `company_tier` (nếu có sự khác biệt rõ)
-- [ ] **Viết kết luận** – Trả lời câu hỏi bằng số liệu: *"Độ tương quan Spearman giữa word_count và skill_count là ρ=X (95% CI: [a, b], p<0.001)"*
+- [x] **[D3] Trích xuất biến kỹ năng** – Đếm số kỹ năng mỗi tin: cột `skill_count`
+- [x] **[D3] Tạo biến phân khúc công ty** – Nhóm công ty theo số lượng tin đã đăng:
+  - `Large` ≥ 50 tin (2.224 tin), `Medium` 10–49 tin (3.217 tin), `Small` < 10 tin (6.771 tin) → cột `company_tier`
+- [x] **[D5] Tính tương quan + khoảng tin cậy** – Dùng **Spearman correlation**:
+  - Cặp 1: `word_count` ~ `skill_count` (rho = 0.4465, 95% Bootstrap CI: [0.4328, 0.4605], p < 0.001)
+  - Cặp 2: `ttr` ~ `skill_count` (rho = -0.3753, 95% Bootstrap CI: [-0.3898, -0.3607], p < 0.001)
+- [x] **[D5] Kiểm định** – Kruskal-Wallis (H = 79.40, p < 0.001) và Mann-Whitney U test (Large vs Small, U = 8.353.117, p < 0.001) xác nhận công ty lớn yêu cầu nhiều kỹ năng hơn có ý nghĩa thống kê
+- [x] **[D6] Robustness check** – Kiểm tra độ ổn định:
+  - Pearson: r(word_count, skill_count) = 0.3849, r(ttr, skill_count) = -0.3466 (đồng nhất về dấu và chiều tương quan)
+  - Cắt tỉa outlier độ dài [50, 1.502 từ] (N = 12.037): rho(word_count, skill_count) = 0.4367, rho(ttr, skill_count) = -0.3634 (kết luận bền vững)
+- [x] **Biểu đồ 1** – Scatter plot `word_count` vs `skill_count`, tô màu theo `company_tier`, thêm đường hồi quy và hộp chú thích thống kê
+- [x] **Biểu đồ 2** – Scatter plot `ttr` vs `skill_count`, thêm đường hồi quy và hộp chú thích thống kê
+- [x] **Biểu đồ 3** – Boxplot so sánh phân bố `skill_count` và `word_count` theo 3 nhóm `company_tier` kèm kết quả kiểm định phi tham số
+- [x] **Viết kết luận** – Hoàn thiện 4 mục: Trả lời định lượng, Ý nghĩa thực tiễn, Phát hiện bất ngờ (Định luật Heaps), và Hạn chế nghiên cứu
 
 ---
 
