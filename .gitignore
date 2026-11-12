@@ -23,3 +23,5 @@ kaggle.json
 Thumbs.db
 .vscode/
 .idea/
+
+*.pdf
