@@ -16,8 +16,8 @@ Nhóm thống nhất danh sách 6 câu hỏi nghiên cứu, phân chia đồng �
 |:---:|:---|:---:|:---|:---:|:---|
 | **Q1** | **Võ Hoàng Phúc** (24120123) | Non-ML | Sau khi chuẩn hóa vai trò (Data Scientist, Data Engineer, Data Analyst), tỷ lệ kỹ năng mềm so với tổng kỹ năng khác nhau thế nào giữa các vai trò, và khác biệt đó có giữ nguyên giữa các quốc gia và các level không? | **D1, D3, D4, D5, D6** | `notebooks/02_analysis_q1_phuc.ipynb` |
 | **Q2** | **Võ Hoàng Phúc** (24120123) | **ML** | Từ bộ kỹ năng của một tin tuyển dụng, có thể dự đoán vai trò (Data Scientist, Data Engineer, Data Analyst) không? Kỹ năng nào phân biệt rõ nhất, và cặp vai trò nào dễ bị nhầm nhất? | **Đủ 6 yêu cầu ML** (Multiclass, Anti-leakage, GroupSplit, Pipeline, Tuning, Error, Interpretation) | `notebooks/03_ml_q2_phuc.ipynb` |
-| **Q3** | **Nguyễn Đức Duy Tân** (24120135) | Non-ML | Vị trí Mid-Senior yêu cầu số kỹ năng nhiều hơn Associate bao nhiêu, trong từng nhóm vai trò, và độ chênh có ý nghĩa thống kê và đáng kể về độ lớn không? | **D3, D4, D5** (Derived skill_count, Controlling role/country, Bootstrap CI & Cohen's d) | `notebooks/02_analysis_q3_q4_tan.ipynb` |
-| **Q4** | **Nguyễn Đức Duy Tân** (24120135) | Non-ML | Tỷ lệ yêu cầu Python, R, SQL, PowerBI, Tableau khác nhau thế nào giữa các phân khúc công ty, và ưu thế của Python so với R có đồng nhất sau khi kiểm soát vai trò hoặc quốc gia, và khi đổi ngưỡng lọc không? | **D1, D4, D5, D6** (Combining data, Controlling confounders, Odds Ratio CI, Robustness check) | `notebooks/02_analysis_q3_q4_tan.ipynb` |
+| **Q3** | **Nguyễn Đức Duy Tân** (24120135) | Non-ML | Vị trí Mid-Senior yêu cầu số kỹ năng nhiều hơn Associate bao nhiêu, trong từng nhóm vai trò, và độ chênh có ý nghĩa thống kê và đáng kể về độ lớn không? | **D3, D4, D5** (Derived skill_count, Controlling role/country, Bootstrap CI & Cohen's d) | `notebooks/02_analysis_q3_tan.ipynb` |
+| **Q4** | **Nguyễn Đức Duy Tân** (24120135) | Non-ML | Tỷ lệ yêu cầu Python, R, SQL, PowerBI, Tableau khác nhau thế nào giữa các phân khúc công ty, và ưu thế của Python so với R có đồng nhất sau khi kiểm soát vai trò hoặc quốc gia, và khi đổi ngưỡng lọc không? | **D1, D4, D5, D6** (Combining data, Controlling confounders, Odds Ratio CI, Robustness check) | `notebooks/02_analysis_q4_tan.ipynb` |
 | **Q5** | **Nguyễn Lê Anh Tuấn** (24120153) | Non-ML | Độ dài và độ đa dạng từ vựng của job_summary tương quan thế nào với số kỹ năng được yêu cầu, và nhóm công ty đăng nhiều tin có xu hướng khác không? | **D1, D3, D5, D6** (Combining summary, NLP Type-Token Ratio, Spearman CI, Robustness check) | `notebooks/02_analysis_q5_tuan.ipynb` |
 | **Q6** | **Nguyễn Lê Anh Tuấn** (24120153) | **ML** | Từ kỹ năng, vai trò và quốc gia, có dự đoán được job_level (Mid-Senior vs Associate) không, và kỹ năng nào tạo ranh giới rõ nhất giữa hai cấp bậc? | **Đủ 6 yêu cầu ML** (Binary classification, Anti-leakage, GroupSplit, Pipeline, Tuning, Error, Permutation) | `notebooks/03_ml_q6_tuan.ipynb` |
 
@@ -53,7 +53,8 @@ jupyter lab
 Thứ tự chạy các notebook:
 1. `notebooks/01_collection_exploration.ipynb` (Khám phá chung)
 2. `notebooks/02_analysis_q1_phuc.ipynb` (Phân tích Q1 - Phúc)
-3. `notebooks/02_analysis_q3_q4_tan.ipynb` (Phân tích Q3 & Q4 - Tân)
-4. `notebooks/02_analysis_q5_tuan.ipynb` (Phân tích Q5 - Tuấn)
-5. `notebooks/03_ml_q2_phuc.ipynb` (Machine Learning Q2 - Phúc)
-6. `notebooks/03_ml_q6_tuan.ipynb` (Machine Learning Q6 - Tuấn)
+3. `notebooks/02_analysis_q3_tan.ipynb` (Phân tích Q3 - Tân)
+4. `notebooks/02_analysis_q4_tan.ipynb` (Phân tích Q4 - Tân)
+5. `notebooks/02_analysis_q5_tuan.ipynb` (Phân tích Q5 - Tuấn)
+6. `notebooks/03_ml_q2_phuc.ipynb` (Machine Learning Q2 - Phúc)
+7. `notebooks/03_ml_q6_tuan.ipynb` (Machine Learning Q6 - Tuấn)
