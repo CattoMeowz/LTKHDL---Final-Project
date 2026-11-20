@@ -61,56 +61,48 @@
 
 #### Phần 1 – Chuẩn bị & Chống Data Leakage
 
-- [ ] **Xác định Target** – Lọc chỉ giữ 2 nhãn: `Associate` và `Mid-Senior level`; báo cáo số dòng và tỷ lệ từng lớp (mất cân bằng sẽ ảnh hưởng chọn metric)
-- [ ] **Liệt kê cột loại bỏ (Anti-Leakage)** – Dạng bảng Markdown, giải thích lý do từng cột:
-
-  | Cột bị loại | Lý do |
-  |---|---|
-  | `job_title` | Chứa từ khóa 'Senior', 'Associate', 'Lead' → rò rỉ nhãn trực tiếp |
-  | `job_summary` | Chứa số năm kinh nghiệm yêu cầu → rò rỉ gián tiếp |
-  | `job_link` | Mã định danh, không có giá trị dự đoán |
-
-- [ ] **Feature set cuối** – Chỉ dùng: `job_skills` (vectorize), `search_country`, `job_type`, `standardized_role` (chuẩn hóa từ `search_position` qua hàm `standardize_role()`)
+- [x] **Xác định Target** – Target nhị phân: `Associate` (1.298 mẫu, 10.62%) vs `Mid senior` (10.919 mẫu, 89.38%); tỷ lệ mất cân bằng ~8.4:1.
+- [x] **Liệt kê cột loại bỏ (Anti-Leakage)** – Dạng bảng Markdown, loại bỏ `job_title` (direct leak), `job_summary` (indirect leak), `job_link` (ID), `first_seen` (timestamp).
+- [x] **Feature set cuối** – `job_skills` (TF-IDF 250 n-grams), `standardized_role` (từ `search_position` qua `standardize_role()`), `search_country` (OHE), `job_type` (OHE).
 
 #### Phần 2 – Chia dữ liệu
 
-- [ ] **GroupShuffleSplit theo `company`** – test_size=0.20, random_state=42
-- [ ] **Báo cáo** – In ra: số dòng train/test, số công ty trong mỗi tập, tỷ lệ nhãn `Associate` vs `Mid-Senior` ở mỗi tập
+- [x] **GroupShuffleSplit theo `company`** – test_size=0.20, random_state=42.
+- [x] **Báo cáo** – Train: 9.204 dòng (3.157 công ty, 11.3% Associate); Test: 3.013 dòng (908 công ty, 8.5% Associate). Khẳng định không có công ty nào bị rò rỉ (`assert len(overlap) == 0`).
 
 #### Phần 3 – Xây dựng Pipeline (toàn bộ preprocessing trong Pipeline)
 
-- [ ] **DummyClassifier** (strategy='most_frequent') → trivial baseline
-- [ ] **Pipeline Logistic Regression:**
-  ```
-  ColumnTransformer([
-    ('skills', TfidfVectorizer(max_features=500), 'job_skills'),
-    ('cat', OneHotEncoder(handle_unknown='ignore'), ['search_country','job_type','standardized_role'])
-  ]) → LogisticRegression(max_iter=1000, C=1.0)
-  ```
-- [ ] **Pipeline HistGradientBoosting** (tương tự ColumnTransformer + HistGBClassifier)
-- [ ] **Mọi bước** (imputation, encoding, vectorization) phải nằm **BÊN TRONG** `Pipeline`, không xử lý ngoài
+- [x] **DummyClassifier** (strategy='most_frequent') → baseline ngây thơ.
+- [x] **Pipeline Logistic Regression:** `ColumnTransformer(sparse_threshold=0)` + `LogisticRegression(class_weight='balanced')`.
+- [x] **Pipeline HistGradientBoosting:** `ColumnTransformer(sparse_threshold=0)` + `HistGradientBoostingClassifier(class_weight='balanced')`.
+- [x] **Mọi bước** (imputation, encoding, vectorization) nằm hoàn toàn **BÊN TRONG** `Pipeline`.
 
 #### Phần 4 – Tuning & Đánh giá
 
-- [ ] **GridSearchCV** chỉ trên **tập train**, dùng `GroupKFold(n_splits=5)`, scoring=`'f1_macro'`
-- [ ] **Biện minh metric** – Giải thích trong Markdown tại sao dùng Macro-F1 và PR-AUC thay vì Accuracy (mất cân bằng lớp)
-- [ ] **Fit model tốt nhất** trên toàn bộ train, **đánh giá ĐÚNG 1 LẦN** trên test set
-- [ ] **Báo cáo kết quả** – Bảng so sánh: Dummy vs LR vs HistGBM (Macro-F1, PR-AUC, Accuracy)
+- [x] **GridSearchCV** chỉ trên **tập train**, dùng `StratifiedGroupKFold(n_splits=5)`, scoring=`'f1_macro'`.
+- [x] **Biện minh metric** – Giải thích chi tiết vì sao không dùng Accuracy (Dummy đạt 89.4% nhưng F1 Associate = 0); chọn Macro-F1 và PR-AUC.
+- [x] **Đánh giá ĐÚNG 1 LẦN** trên test set.
+- [x] **Bảng so sánh kết quả:**
+  - Baseline DummyClassifier: Macro-F1 = 0.4779, PR-AUC = 0.9154, Accuracy = 0.9154 (F1 Associate = 0.0000).
+  - LogisticRegression (Tuned): Macro-F1 = 0.5339, PR-AUC = 0.9595, ROC-AUC = 0.6957, F1 Associate = 0.2411, Recall Associate = 0.5294.
+  - HistGradientBoosting (Tuned): Macro-F1 = 0.5508, PR-AUC = 0.9580, ROC-AUC = 0.6906, F1 Associate = 0.2333, Recall Associate = 0.4039.
 
 #### Phần 5 – Phân tích lỗi (Error Analysis)
 
-- [ ] **Confusion Matrix** – Trực quan hóa
-- [ ] **Subgroup Analysis** – Tính Macro-F1 riêng cho từng:
-  - Từng `standardized_role` (DS / DE / DA)
-  - Top 3 `search_country`
-- [ ] **Trích xuất 3–5 mẫu dự đoán sai** – Lấy từ test set, in ra job_skills, role, country, nhãn thực, nhãn dự đoán, và phân tích tại sao mô hình sai
+- [x] **Confusion Matrix** – Vẽ ma trận nhầm lẫn cho cả 3 mô hình, lưu tại `reports/figures/confusion_matrices_q6.png`.
+- [x] **Subgroup Analysis** – Tính Macro-F1 riêng cho từng:
+  - Từng `standardized_role`: Other (0.5634), Data Analyst (0.5008), Data Engineer (0.4719), Data Scientist (0.4545).
+  - Từng `search_country`: United States (0.5641), Canada (0.4923), United Kingdom (0.4615), Australia (0.4464).
+- [x] **Trích xuất 5 mẫu False Positive và 5 mẫu False Negative** kèm `job_title`, `company`, `job_skills` và giải thích định tính nguyên nhân thất bại.
 
 #### Phần 6 – Diễn giải (Interpretation)
 
-- [ ] **Permutation Feature Importance** – Chạy trên test set với metric f1_macro
-- [ ] **Top 20 features quan trọng nhất** – Vẽ bar chart nằm ngang
-- [ ] **Trả lời câu hỏi gốc** – *"Kỹ năng X, Y, Z tạo ranh giới rõ nhất giữa Associate và Mid-Senior..."*
-- [ ] **Kết luận thực tiễn** – Checklist kỹ năng mà ứng viên cần bổ sung để vượt ngưỡng Mid-Senior
+- [x] **Permutation Feature Importance** – 10 lần lặp trên tập test; Top đặc trưng: `standardized_role_Other`, `troubleshooting`, `microsoft`, `data`, `statistical`, `search_country_United States`.
+- [x] **Hệ số hồi quy phân định ranh giới:**
+  - Kỹ năng kéo về **Mid-Senior** ($>0$): `laboratory` (+1.51), `ml` (+1.13), `leadership` (+1.02), `agile` (+0.87), `testing` (+0.86), `statistical` (+0.86).
+  - Kỹ năng kéo về **Associate** ($<0$): `excel` (-1.63), `infrastructure` (-1.04), `server` (-0.99), `microsoft` (-0.91), `troubleshooting` (-0.81).
+- [x] **Biểu đồ trực quan hóa** – Lưu tại `reports/figures/boundary_skills_q6.png` và `reports/figures/pr_curve_q6.png`.
+- [x] **Trả lời câu hỏi gốc & Kết luận thực tiễn** – Trình bày đầy đủ trong notebook và kế hoạch.
 
 ---
 

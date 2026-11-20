@@ -19,7 +19,13 @@
 
 ## 1. Phân tích rò rỉ dữ liệu
 
-### 1.1. Bảng loại trừ cột
+### 1.1. Đối tượng thụ hưởng và mục tiêu bài toán
+- **Đối tượng thụ hưởng:**
+  - *Ứng viên ngành dữ liệu:* Tự đánh giá mức độ hoàn thiện của hồ sơ năng lực cá nhân, xác định xem các kỹ năng hiện có đã tiệm cận chuẩn Mid-Senior hay đang ở mức Associate, từ đó có lộ trình trau dồi các kỹ năng mang tính ranh giới.
+  - *Nhà tuyển dụng / Bộ phận nhân sự (HR):* Tự động hóa phân loại hoặc chuẩn hóa cấp bậc tin tuyển dụng khi bài đăng chưa có nhãn rõ ràng, kiểm tra sự tương xứng giữa yêu cầu kỹ thuật và vị trí tuyển mộ.
+- **Bài toán:** Phân loại nhị phân (`Associate` vs `Mid senior`) chỉ dựa trên các thông tin kỹ thuật khách quan có sẵn tại thời điểm dự đoán, tuyệt đối không sử dụng các trường gây rò rỉ nhãn.
+
+### 1.2. Bảng loại trừ cột
 
 | Cột | Lý do loại trừ |
 |-----|----------------|
@@ -91,12 +97,14 @@ assert len(set(groups_train) & set(groups[test_idx])) == 0, "Company overlap det
 print("OK: Khong co company nao xuat hien o ca Train va Test.")
 ```
 
-### 2.3. GroupKFold cho Cross-Validation (tuning trên Train)
+### 2.3. StratifiedGroupKFold cho Cross-Validation (tuning trên Train)
 
 ```python
-# Dùng bên trong GridSearchCV — KHÔNG tách thêm bằng random
-cv_inner = GroupKFold(n_splits=5)
-# Truyền vào GridSearchCV(cv=cv_inner) và fit với groups=groups_train
+# Nâng cấp lên StratifiedGroupKFold để vừa chống rò rỉ công ty vừa cân bằng tỷ lệ nhãn thiểu số Associate qua 5 folds
+from sklearn.model_selection import StratifiedGroupKFold
+
+cv_inner = StratifiedGroupKFold(n_splits=5)
+# Truyền vào GridSearchCV(cv=cv_inner) và fit với X_train, y_train, groups=groups_train
 ```
 
 ---
@@ -141,7 +149,8 @@ preprocessor = ColumnTransformer(
             ['standardized_role', 'search_country', 'job_type'],
         ),
     ],
-    remainder='drop',  # loại bỏ mọi cột không được liệt kê ở trên
+    remainder='drop',       # loại bỏ mọi cột không được liệt kê ở trên
+    sparse_threshold=0,     # bắt buộc xuất ra Dense Array để tương thích cả LinearModel lẫn HistGradientBoosting
     verbose_feature_names_out=True,
 )
 
@@ -357,62 +366,78 @@ for country in top_countries:
 ### 5.2. Trích xuất mẫu sai thực tế
 
 ```python
-# Merge lại với df gốc để lấy job_title (chỉ dùng để HIỂN THỊ debug, không phải feature)
+# Merge lại với df gốc để lấy job_title và company (chỉ dùng để HIỂN THỊ debug, không phải feature đầu vào)
 debug_df = test_df.merge(
-    df[['job_skills', 'standardized_role', 'search_country', 'job_level']],
+    df[['job_title', 'company']],
     left_index=True, right_index=True, how='left',
 )
 
 # False Positive: mô hình đoán "Mid senior" nhưng thực tế là "Associate"
 fp = debug_df[(debug_df['y_true'] == 0) & (debug_df['y_pred'] == 1)].head(5)
 print("\n--- False Positives (doan Mid Senior, thuc te Associate) ---")
-print(fp[['job_skills', 'standardized_role', 'search_country']].to_markdown(index=False))
+print(fp[['job_title', 'company', 'standardized_role', 'search_country', 'job_skills']].to_markdown(index=False))
 
 # False Negative: mô hình đoán "Associate" nhưng thực tế là "Mid senior"
 fn = debug_df[(debug_df['y_true'] == 1) & (debug_df['y_pred'] == 0)].head(5)
 print("\n--- False Negatives (doan Associate, thuc te Mid Senior) ---")
-print(fn[['job_skills', 'standardized_role', 'search_country']].to_markdown(index=False))
+print(fn[['job_title', 'company', 'standardized_role', 'search_country', 'job_skills']].to_markdown(index=False))
 ```
 
 ### 5.3. Giải thích định tính từng mẫu sai
 
 Với mỗi mẫu FP/FN, cần giải thích ngắn gọn bằng ngôn ngữ người đọc hiểu được:
-- **FP điển hình:** Tin "Associate" nhưng có nhiều kỹ năng ML cao cấp (PyTorch, Kubernetes, MLflow) → mô hình nhầm thành "Mid senior" vì kỹ năng trùng với nhóm senior.
-- **FN điển hình:** Tin "Mid senior" nhưng chỉ liệt kê kỹ năng cơ bản (Excel, PowerPoint) → mô hình nhầm thành "Associate".
+- **FP điển hình:** Tin "Associate" nhưng có nhiều kỹ năng ML/DevOps cao cấp (AWS, Docker, PyTorch, Spark) → mô hình nhầm thành "Mid senior" vì danh sách kỹ năng tương đồng với nhóm senior.
+- **FN điển hình:** Tin "Mid senior" nhưng chỉ liệt kê kỹ năng rất cơ bản (Excel, PowerPoint, SQL căn bản) → mô hình nhầm thành "Associate".
 
 ---
 
 ## 6. Giải thích mô hình và trả lời câu hỏi gốc
 
-### 6.1. Permutation Importance
+### 6.1. Permutation Importance & Hệ số hồi quy
 
 ```python
 from sklearn.inspection import permutation_importance
 
-# Chạy trên Test set với mô hình tốt nhất
-print("Dang tinh Permutation Importance (n_repeats=20)...")
+# Lấy các đặc trưng sau khi tiền xử lý
+prep = best_model.named_steps['prep']
+clf = best_model.named_steps['clf']
+feature_names = prep.get_feature_names_out()
+
+# Biến đổi X_test qua pipeline tiền xử lý để khớp số chiều với feature_names (~310 features)
+X_test_trans = prep.transform(X_test)
+
+# Chạy Permutation Importance trên tập kiểm tra
+print("Dang tinh Permutation Importance (n_repeats=10)...")
 perm_result = permutation_importance(
-    best_model,
-    X_test,
+    clf,
+    X_test_trans,
     y_test,
     scoring='f1_macro',
-    n_repeats=20,
+    n_repeats=10,
     random_state=42,
     n_jobs=-1,
 )
 
-# Lấy tên feature từ pipeline
-feature_names = best_model.named_steps['prep'].get_feature_names_out()
-
 # Tạo DataFrame kết quả
 perm_df = pd.DataFrame({
-    'feature': feature_names,
+    'feature': [f.replace('tfidf_skills__', '').replace('ohe_cat__', '') for f in feature_names],
     'importance_mean': perm_result.importances_mean,
     'importance_std': perm_result.importances_std,
 }).sort_values('importance_mean', ascending=False)
 
-print("\nTop 20 features quan trong nhat:")
+print("\nTop 20 features quan trong nhat (giam Macro-F1 khi xao tron):")
 print(perm_df.head(20).to_markdown(index=False))
+
+# Trích xuất chiều hướng ảnh hưởng từ hệ số Logistic Regression (nếu best_model là LR)
+if hasattr(clf, 'coef_'):
+    coef_df = pd.DataFrame({
+        'feature': [f.replace('tfidf_skills__', '').replace('ohe_cat__', '') for f in feature_names],
+        'coef': clf.coef_[0],
+    }).sort_values('coef', ascending=False)
+    print("\nTop 10 ky nang thuc day manh nhat ve Mid-Senior (coef > 0):")
+    print(coef_df.head(10).to_markdown(index=False))
+    print("\nTop 10 ky nang thuc day manh nhat ve Associate (coef < 0):")
+    print(coef_df.tail(10).sort_values('coef').to_markdown(index=False))
 ```
 
 ### 6.2. Vẽ biểu đồ Top Features
@@ -528,3 +553,4 @@ Kiểm tra: `py -m pip show scikit-learn pandas numpy matplotlib joblib`
 ---
 
 *Kế hoạch này được lập bởi Nguyễn Lê Anh Tuấn (24120153) cho môn CSC17104 — HCMUS, 2026.*
+
