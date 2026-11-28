@@ -16,9 +16,9 @@ Nhóm thống nhất danh sách 6 câu hỏi nghiên cứu, phân chia đồng �
 |:---:|:---|:---:|:---|:---:|:---|
 | **Q1** | **Võ Hoàng Phúc** (24120123) | Non-ML | Sau khi chuẩn hóa vai trò (Data Scientist, Data Engineer, Data Analyst), tỷ lệ kỹ năng mềm so với tổng kỹ năng khác nhau thế nào giữa các vai trò, và khác biệt đó có giữ nguyên giữa các quốc gia và các level không? | **D1, D3, D4, D5, D6** | `notebooks/02_analysis_q1_phuc.ipynb` |
 | **Q2** | **Võ Hoàng Phúc** (24120123) | **ML** | Từ bộ kỹ năng của một tin tuyển dụng, có thể dự đoán vai trò (Data Scientist, Data Engineer, Data Analyst) không? Kỹ năng nào phân biệt rõ nhất, và cặp vai trò nào dễ bị nhầm nhất? | **Đủ 6 yêu cầu ML** (Multiclass, Anti-leakage, GroupSplit, Pipeline, Tuning, Error, Interpretation) | `notebooks/03_ml_q2_phuc.ipynb` |
-| **Q3** | **Nguyễn Đức Duy Tân** (24120135) | Non-ML | Vị trí Mid-Senior yêu cầu số kỹ năng nhiều hơn Associate bao nhiêu, trong từng nhóm vai trò, và độ chênh có ý nghĩa thống kê và đáng kể về độ lớn không? | **D3, D4, D5** (Derived skill_count, Controlling role/country, Bootstrap CI & Cohen's d) | `notebooks/02_analysis_q3_tan.ipynb` |
-| **Q4** | **Nguyễn Đức Duy Tân** (24120135) | Non-ML | Tỷ lệ yêu cầu Python, R, SQL, PowerBI, Tableau khác nhau thế nào giữa các phân khúc công ty, và ưu thế của Python so với R có đồng nhất sau khi kiểm soát vai trò hoặc quốc gia, và khi đổi ngưỡng lọc không? | **D1, D4, D5, D6** (Combining data, Controlling confounders, Odds Ratio CI, Robustness check) | `notebooks/02_analysis_q4_tan.ipynb` |
-| **Q5** | **Nguyễn Lê Anh Tuấn** (24120153) | Non-ML | Độ dài và độ đa dạng từ vựng của job_summary tương quan thế nào với số kỹ năng được yêu cầu, và nhóm công ty đăng nhiều tin có xu hướng khác không? | **D1, D3, D5, D6** (Combining summary, NLP Type-Token Ratio, Spearman CI, Robustness check) | `notebooks/02_analysis_q5_tuan.ipynb` |
+| **Q3** | **Nguyễn Đức Duy Tân** (24120135) | Non-ML | Vị trí Mid-Senior yêu cầu số kỹ năng nhiều hơn Associate bao nhiêu, trong từng nhóm vai trò, và độ chênh có ý nghĩa thống kê và đáng kể về độ lớn không? | **D1, D3, D4, D5** (Ghép dữ liệu, số mục phân biệt, phân tầng, CI theo công ty và Cohen’s d) | `notebooks/02_analysis_q3_tan.ipynb` |
+| **Q4** | **Nguyễn Đức Duy Tân** (24120135) | Non-ML | Tỷ lệ yêu cầu Python, R, SQL, PowerBI, Tableau khác nhau thế nào giữa các phân khúc công ty, và ưu thế của Python so với R có đồng nhất sau khi kiểm soát vai trò hoặc quốc gia, và khi đổi ngưỡng lọc không? | **D1, D3, D4, D5, D6** (Ghép dữ liệu, chỉ báo công nghệ, phân tầng, CI theo công ty, kiểm tra độ nhạy) | `notebooks/02_analysis_q4_tan.ipynb` |
+| **Q5** | **Nguyễn Lê Anh Tuấn** (24120153) | Non-ML | Độ dài và độ đa dạng từ vựng của job_summary tương quan thế nào với số kỹ năng được yêu cầu, và nhóm công ty đăng nhiều tin có xu hướng khác không? | **D1, D3, D4, D5, D6** (Ghép dữ liệu, TTR, điều chỉnh theo độ dài, bootstrap theo công ty, kiểm tra độ bền) | `notebooks/02_analysis_q5_tuan.ipynb` |
 | **Q6** | **Nguyễn Lê Anh Tuấn** (24120153) | **ML** | Từ kỹ năng, vai trò và quốc gia, có dự đoán được job_level (Mid-Senior vs Associate) không, và kỹ năng nào tạo ranh giới rõ nhất giữa hai cấp bậc? | **Đủ 6 yêu cầu ML** (Binary classification, Anti-leakage, GroupSplit, Pipeline, Tuning, Error, Permutation) | `notebooks/03_ml_q6_tuan.ipynb` |
 
 ---
@@ -30,11 +30,11 @@ Nhóm thống nhất danh sách 6 câu hỏi nghiên cứu, phân chia đồng �
 - **Các nghiên cứu công khai hiện có:**
   1. *EDA Blog Post on Data Science Job Postings* ([flazoukie.github.io](https://flazoukie.github.io/data-blog/posts/job_postings_analysis_part1.html)): Chỉ thống kê tần suất từ khóa đơn lẻ.
   2. *CUNY DATA 607 Project on Job Skills* ([RStudio Pubs](https://rstudio-pubs-static.s3.amazonaws.com/1288002_4ef905097534407e8347030a53dac82a.html)): Phân tích đếm kỹ năng phổ biến đơn giản bằng R.
-- **Tính mới và Điểm khác biệt vượt trội của nhóm:**
-  - Áp dụng kỹ thuật phân tầng kiểm soát biến gây nhiễu (Confounders: vai trò chuẩn hóa, quốc gia, quy mô công ty).
-  - Định lượng độ không chắc chắn bằng khoảng tin cậy Bootstrap 95% và kích thước hiệu ứng (Cohen's d, Odds Ratio), không so sánh trung bình số học đơn thuần.
+- **Phạm vi và phương pháp phân tích của nhóm:**
+  - Phân tầng theo vai trò suy từ tiêu đề, quốc gia truy vấn hoặc nhóm công ty theo số tin đăng trong mẫu.
+  - Báo khoảng tin cậy bootstrap 95% theo công ty cho các chênh lệch và tương quan chính. Q3 báo thêm Cohen’s d.
   - Phân tích NLP kết hợp độ phong phú từ vựng (Type-Token Ratio) từ văn bản mô tả `job_summary`.
-  - Triển khai **2 mô hình Machine Learning** hoàn chỉnh tuân thủ nguyên tắc chống rò rỉ dữ liệu (Group-based Split theo công ty, Pipeline chuẩn hóa, Tuning chỉ trên Train, phân tích lỗi Subgroup và diễn giải đặc trưng).
+  - Q6 so sánh Logistic Regression và Random Forest với baseline, chia theo công ty và chọn mô hình bằng cross-validation trên tập huấn luyện.
 
 ---
 
@@ -44,13 +44,23 @@ Nhóm thống nhất danh sách 6 câu hỏi nghiên cứu, phân chia đồng �
 conda env create -f environment.yml
 conda activate csc17104-project
 
-# 2. Tải dữ liệu từ Kaggle (yêu cầu ~/.kaggle/kaggle.json)
+# 2. Tải dữ liệu từ Kaggle
 python src/download_data.py
 
 # 3. Mở Jupyter Lab và chạy các notebook theo thứ tự:
 jupyter lab
 ```
-Thứ tự chạy các notebook:
+
+Trên Windows, chạy các lệnh từ PowerShell hoặc Miniconda Prompt ở thư mục gốc dự án.
+Nếu bước tải tự động gặp lỗi đăng nhập Kaggle, tải tệp ZIP từ trang dataset ở mục 3
+và đặt ba CSV sau vào `data/raw/`. Thư mục này được Git bỏ qua.
+
+- `job_postings.csv`
+- `job_skills.csv`
+- `job_summary.csv`
+
+Trong JupyterLab, mở từng notebook và chọn **Restart Kernel and Run All Cells**.
+Các notebook đọc dữ liệu gốc theo thứ tự dưới đây.
 1. `notebooks/01_collection_exploration.ipynb` (Khám phá chung)
 2. `notebooks/02_analysis_q1_phuc.ipynb` (Phân tích Q1 - Phúc)
 3. `notebooks/02_analysis_q3_tan.ipynb` (Phân tích Q3 - Tân)
@@ -58,3 +68,41 @@ Thứ tự chạy các notebook:
 5. `notebooks/02_analysis_q5_tuan.ipynb` (Phân tích Q5 - Tuấn)
 6. `notebooks/03_ml_q2_phuc.ipynb` (Machine Learning Q2 - Phúc)
 7. `notebooks/03_ml_q6_tuan.ipynb` (Machine Learning Q6 - Tuấn)
+
+## 5. Tổng kết và phản ánh (mục 3.5 của đề)
+
+### 5.1. Kết quả chính
+
+1. **Phát hiện bất ngờ nhất (Q5).** Trên 12.211 tin, mô tả dài hơn có xu hướng đi cùng nhiều mục kỹ năng hơn (Spearman **+0,447**). Tương quan giữa độ đa dạng từ vựng (TTR) và số mục kỹ năng giảm từ **−0,376 xuống −0,011** sau khi xét độ dài mô tả (CI 95% từ **−0,047 đến +0,024**). Trên cùng 11.940 tin có ít nhất 100 token, hệ số này là **−0,340** với TTR toàn văn và **+0,003** với TTR tính trên 100 token đầu. Hai phép kiểm tra đều cho thấy việc xử lý độ dài ảnh hưởng mạnh đến cách đọc tương quan thô. [Q5](notebooks/02_analysis_q5_tuan.ipynb)
+2. **Kỹ năng mềm khác nhau giữa ba vai trò (Q1).** Trong 4.821 tin, tỷ trọng mục kỹ năng mềm trung bình là **5,07%** ở Data Analyst, **3,82%** ở Data Scientist và **1,83%** ở Data Engineer. Thứ hạng toàn mẫu giữ nguyên qua cả ba kiểm tra độ nhạy. Data Scientist đứng trên Data Analyst trong tầng truy vấn Australia, với 121 tin cho cả ba vai trò. [Q1](notebooks/02_analysis_q1_phuc.ipynb)
+3. **Chênh lệch số mục kỹ năng theo cấp bậc thay đổi theo vai trò (Q3).** Trung bình Mid senior cao hơn Associate **1,27 mục/tin** trên toàn mẫu (CI 95% từ **−0,22 đến +2,93**, Cohen’s *d* **0,101**). Trong ba vai trò cốt lõi, Data Analyst có chênh lệch **+2,52 mục/tin**, với CI 95% từ **+1,16 đến +4,09**. Hai vai trò còn lại có khoảng tin cậy chứa 0. [Q3](notebooks/02_analysis_q3_tan.ipynb)
+4. **Python xuất hiện thường xuyên hơn R trong mẫu (Q4).** Tỷ lệ là **38,94%** với Python và **12,51%** với R, chênh **+26,42 điểm phần trăm** (CI 95% từ **+22,79 đến +30,73**). Python vẫn đứng trước R ở 9/9 ô vai trò × nhóm đăng tin và 12/12 ô quốc gia truy vấn × nhóm đăng tin. Trong nhóm đăng ít nhất 50 tin, mức chênh giảm từ **42,45** xuống **22,43 điểm phần trăm** sau khi loại các công ty có hơn 100 tin. [Q4](notebooks/02_analysis_q4_tan.ipynb)
+5. **Hai bài toán dự đoán cho mức cải thiện khác nhau so với baseline của chính chúng (Q2 và Q6).** Trên các công ty giữ riêng để kiểm tra, Linear SVM dự đoán vai trò đạt Macro-F1 **0,859** (baseline đa số **0,223**). Data Analyst và Data Scientist là cặp bị nhầm nhiều nhất, với 48 lỗi hai chiều trong 796 tin test. Random Forest dự đoán cấp bậc đạt Macro-F1 **0,533** (baseline **0,475**). Với Associate, precision là **15,8%** và recall là **43,5%** tại ngưỡng mặc định. Kết quả Q6 phù hợp để cân nhắc tin nào cần rà lại nhãn và cho thấy rủi ro báo nhầm cao khi tự động gán nhãn. [Q2](notebooks/03_ml_q2_phuc.ipynb) · [Q6](notebooks/03_ml_q6_tuan.ipynb)
+
+### 5.2. Giới hạn
+
+- **Dữ liệu.** Nguồn gồm tin LinkedIn được ghi nhận từ 12–17/01/2024. **84,24%** tin gốc đến từ truy vấn tại Mỹ. Quốc gia truy vấn có thể khác nơi làm việc thực tế. Số tin theo tên công ty phản ánh mức độ xuất hiện trong cửa sổ thu thập và có thể chịu ảnh hưởng của đơn vị đăng lại. [Khám phá dữ liệu](notebooks/01_collection_exploration.ipynb)
+- **Đo lường và phân tích.** Số mục kỹ năng phụ thuộc vào cách trích xuất từ mô tả. Tỷ trọng kỹ năng mềm phụ thuộc vào từ điển đối chiếu. TTR phụ thuộc độ dài và phép điều chỉnh của Q5 xử lý quan hệ tuyến tính trên thang hạng. Bootstrap theo công ty phản ánh sự phụ thuộc giữa tin cùng công ty. Khác biệt về cơ cấu mẫu và bản đăng chéo giữa các đơn vị vẫn có thể ảnh hưởng đến kết quả. [Q1](notebooks/02_analysis_q1_phuc.ipynb) · [Q4](notebooks/02_analysis_q4_tan.ipynb) · [Q5](notebooks/02_analysis_q5_tuan.ipynb)
+- **Phạm vi mô hình.** Q2 đánh giá khả năng dự đoán ba nhãn suy từ tiêu đề. Q6 đánh giá khả năng tái hiện hai nhãn cấp bậc của nguồn, trong đó Associate chỉ chiếm **9,51%** tập test. Chia theo công ty kiểm tra khả năng áp dụng cho công ty chưa thấy trong cùng đợt thu thập. Khả năng áp dụng sang thời điểm, nền tảng hoặc thị trường khác cần dữ liệu kiểm tra riêng. [Q2](notebooks/03_ml_q2_phuc.ipynb) · [Q6](notebooks/03_ml_q6_tuan.ipynb)
+
+### 5.3. Hướng mở rộng
+
+1. **Rà nhãn và bản đăng lại trên một mẫu phân tầng.** Đối chiếu vai trò và cấp bậc với tiêu đề cùng mô tả. Kiểm tra riêng nhóm Q2 dễ nhầm và các dự đoán Associate sai ở Q6. Đối chiếu danh sách kỹ năng trích xuất với nội dung gốc để xem những mục nào bị bỏ sót hoặc gộp sai.
+2. **Thu thập thêm các đợt dữ liệu và giữ một đợt mới làm tập kiểm tra.** Kiểm tra xu hướng Python–R theo nhóm quốc gia và thời gian. Với Q2 và Q6, cố định pipeline trước khi đánh giá trên đợt sau, rồi báo chỉ số theo vai trò và cấp bậc.
+3. **Đo lại độ đa dạng từ vựng trên các đoạn có cùng số token.** Lấy nhiều đoạn cùng độ dài trong từng mô tả để kiểm tra kết quả Q5 khi thành phần văn bản thay đổi. So sánh các hệ số trên cùng tập tin để giữ thành phần mẫu ổn định.
+
+### 5.4. Phản ánh cá nhân
+
+Mỗi thành viên tự viết đoạn của mình. Nêu một khó khăn cụ thể, cách đã xử lý và kiểm tra, điều học được và việc sử dụng LLM thực tế. Đối chiếu phần khai báo với [LLM_USAGE.md](LLM_USAGE.md).
+
+#### Võ Hoàng Phúc · Q1 và Q2
+
+*Chờ Phúc bổ sung. Gợi ý đối chiếu một quyết định mình trực tiếp xử lý khi chuẩn hóa vai trò, nhận diện kỹ năng mềm hoặc kiểm tra rò rỉ giữa các tập. Nêu bảng kết quả, ví dụ dự đoán sai hoặc lần kiểm tra đã giúp mình đánh giá quyết định đó.*
+
+#### Nguyễn Đức Duy Tân · Q3 và Q4
+
+*Chờ Tân bổ sung. Gợi ý chọn một vấn đề mình trực tiếp xử lý khi so sánh cấp bậc, lấy mẫu lại theo công ty hoặc kiểm tra ảnh hưởng của nhóm đăng nhiều. Nêu kết quả nào đã thay đổi cách mình diễn giải số liệu.*
+
+#### Nguyễn Lê Anh Tuấn · Q5 và Q6
+
+*Chờ Tuấn bổ sung. Gợi ý chọn một kiểm tra mình trực tiếp thực hiện về ảnh hưởng của độ dài lên TTR hoặc đánh giá lớp Associate. Nêu kết quả kiểm tra, điều học được và phần việc đã dùng LLM theo nhật ký.*

@@ -16,7 +16,7 @@ SOFT_SKILLS_KEYWORDS = {
 
 def standardize_role(text: str) -> str:
     """Standardize role into Data Scientist, Data Engineer, Data Analyst, or Other.
-    Useful for Q1, Q2, Q3, Q4.
+    Use for the broad keyword audit in Exploration.
     """
     if not isinstance(text, str):
         return "Other"
@@ -28,6 +28,21 @@ def standardize_role(text: str) -> str:
     elif "analyst" in t or "analytics" in t:
         return "Data Analyst"
     return "Other"
+
+
+_TITLE_ROLE_PATTERNS = {
+    "Data Scientist": re.compile(r"\bdata[\s-]+scientists?\b|\bdata[\s-]+science\b", re.IGNORECASE),
+    "Data Engineer": re.compile(r"\bdata[\s-]+engineers?\b|\bdata[\s-]+engineering\b", re.IGNORECASE),
+    "Data Analyst": re.compile(r"\bdata[\s-]+analysts?\b|\bdata[\s-]+analytics\b", re.IGNORECASE),
+}
+
+
+def role_from_title(title: str) -> str:
+    """Infer a coarse role from an explicit data-role phrase in the title."""
+    if not isinstance(title, str):
+        return "Other"
+    matches = [role for role, pattern in _TITLE_ROLE_PATTERNS.items() if pattern.search(title)]
+    return matches[0] if len(matches) == 1 else "Other"
 
 
 def split_skills(skills_str: str) -> list[str]:
@@ -42,7 +57,10 @@ def normalize_skill_documents(documents) -> list[str]:
     role_pattern = re.compile(r"\bdata (?:analyst|engineer|scientist)s?\b")
     normalized = []
     for document in documents:
-        skills = {skill for skill in split_skills(document) if not role_pattern.search(skill)}
+        skills = {
+            skill for skill in split_skills(document)
+            if not any(pattern.search(skill) for pattern in _TITLE_ROLE_PATTERNS.values())
+        }
         normalized.append("|".join(sorted(skills)))
     return normalized
 

@@ -1,6 +1,7 @@
 name: csc17104-project
 channels:
   - conda-forge
+  - nodefaults
 dependencies:
   - python=3.11
   - numpy
