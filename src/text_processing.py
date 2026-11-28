@@ -37,6 +37,16 @@ def split_skills(skills_str: str) -> list[str]:
     return [s.strip().lower() for s in skills_str.split(",") if s.strip()]
 
 
+def normalize_skill_documents(documents) -> list[str]:
+    """Normalize raw skill strings for the Q2 feature pipeline and duplicate audit."""
+    role_pattern = re.compile(r"\bdata (?:analyst|engineer|scientist)s?\b")
+    normalized = []
+    for document in documents:
+        skills = {skill for skill in split_skills(document) if not role_pattern.search(skill)}
+        normalized.append("|".join(sorted(skills)))
+    return normalized
+
+
 def classify_skills_ratio(skills_str: str) -> tuple[int, int, float]:
     """Calculate (soft_skill_count, total_skill_count, soft_skill_ratio).
     Used for Q1.
