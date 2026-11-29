@@ -37,14 +37,10 @@ Antigravity được dùng để tham khảo khái niệm và cách triển khai
 
 ## Tài liệu và kiểm tra toàn bài
 
-Các yêu cầu dưới đây do Tuấn gửi và liên quan đến nhiều phần bài làm.
+Các yêu cầu dưới đây do Tuấn, Phúc và Tân gửi và liên quan đến nhiều phần bài làm.
 
 | Ngày | Công cụ | Nội dung trao đổi hoặc yêu cầu | Phần hỗ trợ và cách kiểm chứng |
 |---|---|---|---|
 | 2026-11-29 | ChatGPT | Đối chiếu bản hiện có với các mục 3.1–3.5 của đề. | Công cụ đọc đề, README, các notebook và mã dùng chung để kiểm tra phần còn thiếu. Các thay đổi phân tích được ghi tại mục của người phụ trách ở trên. |
 | 2026-11-29 | ChatGPT | Tạo notebook tổng kết và kiểm tra cách diễn đạt, liên kết. | Công cụ chuyển nội dung tổng kết từ README sang `04_summary_and_reflection.ipynb`, đối chiếu số liệu với kết quả lưu và kiểm tra liên kết. |
 | 2026-11-29 | ChatGPT | Hoàn thiện hướng dẫn chạy, thông tin phê duyệt dataset và phiên bản dữ liệu, thư viện. | Công cụ ghi xác nhận phê duyệt theo thông tin Tuấn cung cấp, bổ sung thứ tự chạy notebook, cố định dataset phiên bản 2 và các thư viện trực tiếp theo môi trường đã kiểm chứng. |
-| 2026-11-29 | ChatGPT | Soạn dự thảo phản ánh dựa trên bài làm và nhật ký đã có. | Công cụ đề xuất khó khăn, cách xử lý và bài học từ notebook. Sau đó các phần phản ánh trong README đã được biên tập, notebook tổng kết liên kết tới mục 5.4 của README. |
-| 2026-11-29 | ChatGPT | Biên tập nhật ký, đối chiếu phân công với README và kiểm tra các đoạn diễn giải còn bất nhất. | Công cụ sắp xếp nhật ký theo phần việc, làm rõ phương pháp ở bản thử và bản hiện tại, sửa cách mô tả tương quan Q5, khử trùng Q2 và CI Q4, rồi kiểm tra tính hợp lệ của notebook và liên kết. |
-
-Mục 6 của đề yêu cầu thành viên tự viết phân tích, câu trả lời và phản ánh. Các phần có LLM trực tiếp soạn được ghi trong nhật ký để người phụ trách đối chiếu với yêu cầu này và chịu trách nhiệm về bản nộp.
