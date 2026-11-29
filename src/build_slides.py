@@ -32,6 +32,7 @@ FIGURES_DIR = ROOT_DIR / "data" / "processed" / "figures" / "slides"
 SLIDES_DIR = ROOT_DIR / "data" / "processed" / "slides"
 HTML_PATH = SLIDES_DIR / "slides.html"
 PDF_PATH = ROOT_DIR / "slides.pdf"
+PPTX_PATH = ROOT_DIR / "slides.pptx"
 
 # Palette from DESIGN.md (sample_slides.pdf p. 26)
 INK = "#191919"
@@ -1178,16 +1179,35 @@ def render_pdf_with_browser(browser_exe: str, html_path: Path, pdf_path: Path) -
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate slides HTML and PDF from notebooks.")
+    parser = argparse.ArgumentParser(description="Generate slides HTML, PDF, and optional PPTX from notebooks.")
     parser.add_argument(
         "--html-only",
         action="store_true",
         help="Only extract figures and write HTML without exporting slides.pdf.",
     )
+    parser.add_argument(
+        "--pptx",
+        action="store_true",
+        help="Also export an editable PowerPoint deck (slides.pptx) using python-pptx.",
+    )
+    parser.add_argument(
+        "--pptx-only",
+        action="store_true",
+        help="Extract figures and export only slides.pptx without regenerating HTML/PDF.",
+    )
     args = parser.parse_args()
 
     extracted = extract_notebook_figures(NOTEBOOKS_DIR, FIGURES_DIR)
     print(f"Extracted {len(extracted)} figures to {FIGURES_DIR}")
+
+    if args.pptx or args.pptx_only:
+        from pptx_exporter import export_pptx
+
+        bg_png = SLIDES_DIR / "doodle_bg.png"
+        export_pptx(FIGURES_DIR, PPTX_PATH, bg_png)
+        print(f"Exported PowerPoint slides: {PPTX_PATH} ({PPTX_PATH.stat().st_size:,} bytes)")
+        if args.pptx_only:
+            return
 
     SLIDES_DIR.mkdir(parents=True, exist_ok=True)
     HTML_PATH.write_text(build_slides_html(), encoding="utf-8")
