@@ -75,6 +75,8 @@ Các hình PNG xuất từ Q6 được lưu trong `data/processed/figures/`.
 
 ## 5. Tổng kết và phản ánh (mục 3.5 của đề)
 
+Mở [notebook tổng kết](notebooks/04_summary_and_reflection.ipynb) sau Q1–Q6 để xem các phát hiện, giới hạn và hướng mở rộng. Notebook tổng kết chỉ gồm nội dung đọc.
+
 ### 5.1. Kết quả chính
 
 1. **Phát hiện bất ngờ nhất (Q5).** Trên 12.211 tin, mô tả dài hơn có xu hướng đi cùng nhiều mục kỹ năng hơn (Spearman **+0,447**). Tương quan giữa độ đa dạng từ vựng (TTR) và số mục kỹ năng giảm từ **−0,376 xuống −0,011** sau khi xét độ dài mô tả (CI 95% từ **−0,047 đến +0,024**). Trên cùng 11.940 tin có ít nhất 100 token, hệ số này là **−0,340** với TTR toàn văn và **+0,003** với TTR tính trên 100 token đầu. Hai phép kiểm tra đều cho thấy việc xử lý độ dài ảnh hưởng mạnh đến cách đọc tương quan thô. [Q5](notebooks/02_analysis_q5_description_length_vocabulary_and_skill_count.ipynb)
