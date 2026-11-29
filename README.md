@@ -35,7 +35,7 @@ Nhóm có sáu câu hỏi nghiên cứu, mỗi thành viên phụ trách hai câ
   3. [Text Clustering & Modelling](https://www.kaggle.com/code/adityalakkad/text-clustering-modelling/log) phân cụm văn bản mô tả công việc bằng BERTopic.
 - **Phạm vi và phương pháp phân tích của nhóm:**
   - Phân tầng theo vai trò suy từ tiêu đề, quốc gia truy vấn hoặc nhóm công ty theo số tin đăng trong mẫu (Q1, Q3, Q4, Q5).
-  - Báo khoảng tin cậy bootstrap 95% theo công ty cho các chênh lệch, tỷ số ưu thế và tương quan chính; Q3 bổ sung kích thước hiệu ứng Cohen’s *d*.
+  - Báo khoảng tin cậy bootstrap 95% theo công ty cho các chênh lệch và tương quan chính. Q3 bổ sung kích thước hiệu ứng Cohen’s *d*. Q4 báo tỷ số odds biên dưới dạng ước lượng điểm.
   - Phân tích NLP kết hợp độ phong phú từ vựng (Type-Token Ratio) và điều chỉnh độ dài văn bản từ `job_summary` (Q5).
   - Hai bài toán học máy Q2 (dự đoán vai trò bằng Linear SVM và Logistic Regression) và Q6 (dự đoán cấp bậc bằng Logistic Regression và Random Forest) đều tách train/test theo công ty, đóng gói tiền xử lý trong Pipeline, tinh chỉnh qua cross-validation trên train và phân tích lỗi cùng tầm quan trọng đặc trưng.
 
