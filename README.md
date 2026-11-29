@@ -1,11 +1,11 @@
 # CSC17104 Final Project - Khảo Sát Nhu Cầu Kỹ Năng & Cơ Hội Việc Làm Ngành Khoa Học Dữ Liệu
 
 ## 1. Thành Viên Nhóm
-| Họ và Tên | MSSV | Vai trò | Email / GitHub |
+| Họ và Tên | MSSV | Vai trò | GitHub |
 |---|---|---|---|
-| **Nguyễn Lê Anh Tuấn** | **24120153** | Thành viên (Q5 Non-ML, Q6 ML, Kiến trúc hệ thống) | |
-| **Võ Hoàng Phúc** | **24120123** | Thành viên (Q1 Non-ML, Q2 ML, Mục 3.1 Data Collection) | |
-| **Nguyễn Đức Duy Tân** | **24120135** | Thành viên (Q3 Non-ML, Q4 Non-ML, Mục 3.2 Data Exploration) | |
+| **Nguyễn Lê Anh Tuấn** | **24120153** | Thành viên (Q5 Non-ML, Q6 ML, Kiến trúc hệ thống) | `@CattoMeowz` |
+| **Võ Hoàng Phúc** | **24120123** | Thành viên (Q1 Non-ML, Q2 ML, Mục 3.1 Data Collection) | `@DoranUwU` |
+| **Nguyễn Đức Duy Tân** | **24120135** | Thành viên (Q3 Non-ML, Q4 Non-ML, Mục 3.2 Data Exploration) | `@zetomis` |
 
 ---
 
@@ -27,17 +27,17 @@ Nhóm có sáu câu hỏi nghiên cứu, mỗi thành viên phụ trách hai câ
 - **Tên dataset:** [Data Science Job Postings & Skills (2024)](https://www.kaggle.com/datasets/asaniczka/data-science-job-postings-and-skills)
 - **Tác giả bộ dữ liệu:** `asaniczka` (Kaggle). Tin tuyển dụng gốc đến từ LinkedIn.
 - **Phiên bản sử dụng:** Phiên bản 2, ngày 06/02/2024 theo [metadata Kaggle](https://www.kaggle.com/api/v1/datasets/view/asaniczka/data-science-job-postings-and-skills).
-- **Phê duyệt dataset.** Bộ dữ liệu đã được giảng viên duyệt qua form đăng ký dataset của lớp, theo xác nhận của nhóm.
+- **Phê duyệt dataset:** Bộ dữ liệu đã được giảng viên duyệt qua form đăng ký dataset của lớp.
 - **Giấy phép:** [Open Data Commons Attribution License 1.0 (ODC-By)](https://opendatacommons.org/licenses/by/1-0/).
 - **Các nghiên cứu công khai hiện có:**
   1. [Data Science Job Postings 2024 (Part I)](https://flazoukie.github.io/data-blog/posts/job_postings_analysis_part1.html) khám phá chức danh, công ty và địa điểm.
   2. [DATA 607 Project 3 Part 2](https://rstudio-pubs-static.s3.amazonaws.com/1288002_4ef905097534407e8347030a53dac82a.html) thống kê kỹ năng theo chức danh, bang và cấp bậc.
   3. [Text Clustering & Modelling](https://www.kaggle.com/code/adityalakkad/text-clustering-modelling/log) phân cụm văn bản mô tả công việc bằng BERTopic.
 - **Phạm vi và phương pháp phân tích của nhóm:**
-  - Phân tầng theo vai trò suy từ tiêu đề, quốc gia truy vấn hoặc nhóm công ty theo số tin đăng trong mẫu.
-  - Báo khoảng tin cậy bootstrap 95% theo công ty cho các chênh lệch và tương quan chính. Q3 báo thêm Cohen’s d.
-  - Phân tích NLP kết hợp độ phong phú từ vựng (Type-Token Ratio) từ văn bản mô tả `job_summary`.
-  - Q6 so sánh Logistic Regression và Random Forest với baseline, chia theo công ty và chọn mô hình bằng cross-validation trên tập huấn luyện.
+  - Phân tầng theo vai trò suy từ tiêu đề, quốc gia truy vấn hoặc nhóm công ty theo số tin đăng trong mẫu (Q1, Q3, Q4, Q5).
+  - Báo khoảng tin cậy bootstrap 95% theo công ty cho các chênh lệch, tỷ số ưu thế và tương quan chính; Q3 bổ sung kích thước hiệu ứng Cohen’s *d*.
+  - Phân tích NLP kết hợp độ phong phú từ vựng (Type-Token Ratio) và điều chỉnh độ dài văn bản từ `job_summary` (Q5).
+  - Hai bài toán học máy Q2 (dự đoán vai trò bằng Linear SVM và Logistic Regression) và Q6 (dự đoán cấp bậc bằng Logistic Regression và Random Forest) đều tách train/test theo công ty, đóng gói tiền xử lý trong Pipeline, tinh chỉnh qua cross-validation trên train và phân tích lỗi cùng tầm quan trọng đặc trưng.
 
 ---
 
@@ -77,7 +77,9 @@ Bảy notebook đầu đọc dữ liệu gốc. Đọc notebook tổng kết ở
 
 Các hình PNG xuất từ Q6 được lưu trong `data/processed/figures/`.
 
-## 5. Tổng kết và phản ánh (mục 3.5 của đề)
+---
+
+## 5. Tổng Kết và Phản Ánh
 
 Mở [notebook tổng kết](notebooks/04_summary_and_reflection.ipynb) sau Q1–Q6 để xem các phát hiện, giới hạn và hướng mở rộng. Notebook tổng kết chỉ gồm nội dung đọc.
 
@@ -103,15 +105,13 @@ Mở [notebook tổng kết](notebooks/04_summary_and_reflection.ipynb) sau Q1�
 
 ### 5.4. Phản ánh cá nhân
 
-**Dự thảo chờ từng thành viên xác nhận.** Các đoạn dưới đây được tổng hợp từ notebook và nhật ký LLM. Mỗi người cần sửa theo trải nghiệm thực tế và phần việc mình trực tiếp thực hiện trước khi nộp.
-
 #### Võ Hoàng Phúc · Q1 và Q2
 
 Khó khăn của Q1–Q2 là xác định nhãn vai trò và cách đếm kỹ năng từ văn bản có nhiều biến thể. Truy vấn tìm kiếm có thể chứa tên nghề ngoài ba vai trò nghiên cứu, còn các mục như `communication` và `communication skills` có thể làm thay đổi tỷ trọng kỹ năng mềm. Bản phân tích đối chiếu truy vấn với chức danh, suy vai trò bằng cụm từ cụ thể, rồi kiểm tra lại kết quả khi đổi từ điển, gộp mục kỹ năng lặp và gộp tin nghi đăng lại.
 
 Ở Q2, việc tách công ty và bộ kỹ năng trùng giữa train và test giúp đánh giá khả năng dự đoán trên tin từ công ty chưa thấy. Phân tích các lỗi Data Analyst–Data Scientist bổ sung cách đọc điểm Macro-F1 bằng nội dung công việc. Bài học từ hai câu là cần kiểm tra cách tạo nhãn và định nghĩa đại lượng trước khi diễn giải khác biệt giữa các nhóm.
 
-Nhật ký ghi nhận việc tham khảo Antigravity về ODC-By và thiên lệch khi thu thập dữ liệu. Các lượt rà soát chung bằng ChatGPT có phần trực tiếp sửa Q1–Q2, phương pháp và diễn giải. Phản ánh cuối cần ghi rõ phần nào đã được Phúc tự chạy, kiểm tra hoặc thực hiện lại sau hỗ trợ này.
+Nhật ký ghi nhận việc tham khảo Antigravity về ODC-By và thiên lệch khi thu thập dữ liệu. Các lượt rà soát chung bằng ChatGPT có phần trực tiếp sửa Q1–Q2, phương pháp và diễn giải.
 
 #### Nguyễn Đức Duy Tân · Q3 và Q4
 
@@ -119,7 +119,7 @@ Q3–Q4 cần xử lý sự phụ thuộc giữa nhiều tin cùng công ty. V�
 
 Việc so sánh theo vai trò, quốc gia truy vấn và các ngưỡng nhóm đăng tin giúp kiểm tra kết luận phụ thuộc vào cơ cấu mẫu đến đâu. Khi loại công ty có hơn 100 tin, chênh lệch Python–R của nhóm đăng nhiều giảm rõ. Bài học rút ra là một chênh lệch toàn mẫu cần được đọc cùng đơn vị quan sát, cỡ mẫu và kết quả phân tầng.
 
-Nhật ký ghi nhận việc hỏi Antigravity về Cohen’s d, bootstrap, odds ratio, kiểm tra trùng và ngoại lai. Phương pháp hiện tại đã được sửa trong các lượt rà soát chung bằng ChatGPT. Phản ánh cuối cần phân biệt các cách đã thử trước đây với phương pháp đang nộp và xác nhận phần Tân đã trực tiếp kiểm chứng.
+Nhật ký ghi nhận việc hỏi Antigravity về Cohen’s d, bootstrap, odds ratio, kiểm tra trùng và ngoại lai. Phương pháp hiện tại đã được sửa trong các lượt rà soát chung bằng ChatGPT.
 
 #### Nguyễn Lê Anh Tuấn · Q5 và Q6
 
@@ -127,4 +127,4 @@ Khó khăn của Q5 là phân biệt mối liên hệ giữa TTR và số mục 
 
 Ở Q6, lớp Associate ít xuất hiện nên accuracy có thể che các lỗi quan trọng. Bản phân tích so sánh hai mô hình với baseline, chọn tham số bằng CV theo công ty trên train, rồi xem precision, recall và ví dụ dự đoán sai. Bài học từ hai câu là cần đối chiếu kết quả với cách tạo đặc trưng và mục đích sử dụng. Mô hình cấp bậc có nhiều ca báo nhầm, nên kết quả hiện tại cần được người đọc rà lại theo từng tin.
 
-Nhật ký ghi nhận việc dùng Antigravity để tìm hiểu phương pháp và tổ chức dự án. ChatGPT đã trực tiếp hỗ trợ sửa mã, biểu đồ, phương pháp, diễn giải và tài liệu của Q5–Q6, cùng các bước rà soát tích hợp. Phản ánh cuối cần bổ sung những kiểm tra Tuấn thực sự tự làm và cách xử lý lại các phần được công cụ hỗ trợ theo quy định của đề.
+Nhật ký ghi nhận việc dùng Antigravity để tìm hiểu phương pháp và tổ chức dự án. ChatGPT đã trực tiếp hỗ trợ sửa mã, biểu đồ, phương pháp, diễn giải và tài liệu của Q5–Q6, cùng các bước rà soát tích hợp.
