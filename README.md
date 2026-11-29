@@ -8,6 +8,8 @@
 | **Võ Hoàng Phúc** | **24120123** | Thành viên (Q1 Non-ML, Q2 ML, Mục 3.1 Data Collection) | `@DoranUwU` |
 | **Nguyễn Đức Duy Tân** | **24120135** | Thành viên (Q3 Non-ML, Q4 Non-ML, Mục 3.2 Data Exploration) | `@zetomis` |
 
+Link repo: https://github.com/CattoMeowz/LTKHDL---Final-Project
+
 ---
 
 ## 2. Bảng Phân Công Nhiệm Vụ & Danh Sách 6 Câu Hỏi Nghiên Cứu
