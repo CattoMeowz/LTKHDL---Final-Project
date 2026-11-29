@@ -1,9 +1,10 @@
 # CSC17104 Final Project - Khảo Sát Nhu Cầu Kỹ Năng & Cơ Hội Việc Làm Ngành Khoa Học Dữ Liệu
 
 ## 1. Thành Viên Nhóm
+
 | Họ và Tên | MSSV | Vai trò | GitHub |
 |---|---|---|---|
-| **Nguyễn Lê Anh Tuấn** | **24120153** | Thành viên (Q5 Non-ML, Q6 ML, Kiến trúc hệ thống) | `@CattoMeowz` |
+| **Nguyễn Lê Anh Tuấn** | **24120153** | Thành viên (Q5 Non-ML, Q6 ML, Tổ chức mã dùng chung) | `@CattoMeowz` |
 | **Võ Hoàng Phúc** | **24120123** | Thành viên (Q1 Non-ML, Q2 ML, Mục 3.1 Data Collection) | `@DoranUwU` |
 | **Nguyễn Đức Duy Tân** | **24120135** | Thành viên (Q3 Non-ML, Q4 Non-ML, Mục 3.2 Data Exploration) | `@zetomis` |
 
@@ -24,6 +25,7 @@ Nhóm có sáu câu hỏi nghiên cứu, mỗi thành viên phụ trách hai câ
 ---
 
 ## 3. Bộ Dữ Liệu & Khai Báo Tính Trung Thực Học Thuật (Academic Integrity)
+
 - **Tên dataset:** [Data Science Job Postings & Skills (2024)](https://www.kaggle.com/datasets/asaniczka/data-science-job-postings-and-skills)
 - **Tác giả bộ dữ liệu:** `asaniczka` (Kaggle). Tin tuyển dụng gốc đến từ LinkedIn.
 - **Phiên bản sử dụng:** Phiên bản 2, ngày 06/02/2024 theo [metadata Kaggle](https://www.kaggle.com/api/v1/datasets/view/asaniczka/data-science-job-postings-and-skills).
@@ -42,6 +44,7 @@ Nhóm có sáu câu hỏi nghiên cứu, mỗi thành viên phụ trách hai câ
 ---
 
 ## 4. Hướng Dẫn Cài Đặt & Chạy Dự Án (How to Run)
+
 ```bash
 # 1. Khởi tạo môi trường Conda
 conda env create -f environment.yml
@@ -64,6 +67,7 @@ và đặt ba CSV sau vào `data/raw/`. Thư mục này được Git bỏ qua.
 
 Trong JupyterLab, mở từng notebook và chọn **Restart Kernel and Run All Cells**.
 Bảy notebook đầu đọc dữ liệu gốc. Đọc notebook tổng kết ở cuối danh sách.
+
 1. `notebooks/01_collection_exploration.ipynb` (Khám phá chung)
 2. `notebooks/02_analysis_q1_soft_skills_by_role.ipynb` (Phân tích Q1 - Phúc)
 3. `notebooks/02_analysis_q3_skill_count_by_seniority.ipynb` (Phân tích Q3 - Tân)
@@ -85,11 +89,11 @@ Mở [notebook tổng kết](notebooks/04_summary_and_reflection.ipynb) sau Q1�
 
 ### 5.1. Kết quả chính
 
-1. **Phát hiện bất ngờ nhất (Q5).** Trên 12.211 tin, mô tả dài hơn có xu hướng đi cùng nhiều mục kỹ năng hơn (Spearman **+0,447**). Tương quan giữa độ đa dạng từ vựng (TTR) và số mục kỹ năng giảm từ **−0,376 xuống −0,011** sau khi xét độ dài mô tả (CI 95% từ **−0,047 đến +0,024**). Trên cùng 11.940 tin có ít nhất 100 token, hệ số này là **−0,340** với TTR toàn văn và **+0,003** với TTR tính trên 100 token đầu. Hai phép kiểm tra đều cho thấy việc xử lý độ dài ảnh hưởng mạnh đến cách đọc tương quan thô. [Q5](notebooks/02_analysis_q5_description_length_vocabulary_and_skill_count.ipynb)
+1. **Phát hiện bất ngờ nhất (Q5).** Trên 12.211 tin, mô tả dài hơn có xu hướng đi cùng nhiều mục kỹ năng hơn (Spearman **+0,447**). Tương quan âm giữa độ đa dạng từ vựng (TTR) và số mục kỹ năng yếu đi sau khi xét độ dài mô tả, hệ số chuyển từ **−0,376** sang **−0,011** (CI 95% từ **−0,047 đến +0,024**). Trên cùng 11.940 tin có ít nhất 100 token, hệ số này là **−0,340** với TTR toàn văn và **+0,003** với TTR tính trên 100 token đầu. Hai phép kiểm tra đều cho thấy việc xử lý độ dài ảnh hưởng mạnh đến cách đọc tương quan thô. [Q5](notebooks/02_analysis_q5_description_length_vocabulary_and_skill_count.ipynb)
 2. **Kỹ năng mềm khác nhau giữa ba vai trò (Q1).** Trong 4.821 tin, tỷ trọng mục kỹ năng mềm trung bình là **5,07%** ở Data Analyst, **3,82%** ở Data Scientist và **1,83%** ở Data Engineer. Thứ hạng toàn mẫu giữ nguyên qua cả ba kiểm tra độ nhạy. Data Scientist đứng trên Data Analyst trong tầng truy vấn Australia, với 121 tin cho cả ba vai trò. [Q1](notebooks/02_analysis_q1_soft_skills_by_role.ipynb)
 3. **Chênh lệch số mục kỹ năng theo cấp bậc thay đổi theo vai trò (Q3).** Trung bình Mid senior cao hơn Associate **1,27 mục/tin** trên toàn mẫu (CI 95% từ **−0,22 đến +2,93**, Cohen’s *d* **0,101**). Trong ba vai trò cốt lõi, Data Analyst có chênh lệch **+2,52 mục/tin**, với CI 95% từ **+1,16 đến +4,09**. Hai vai trò còn lại có khoảng tin cậy chứa 0. [Q3](notebooks/02_analysis_q3_skill_count_by_seniority.ipynb)
 4. **Python xuất hiện thường xuyên hơn R trong mẫu (Q4).** Tỷ lệ là **38,94%** với Python và **12,51%** với R, chênh **+26,42 điểm phần trăm** (CI 95% từ **+22,79 đến +30,73**). Python vẫn đứng trước R ở 9/9 ô kết hợp ba vai trò trọng tâm với ba nhóm đăng tin và 12/12 ô quốc gia truy vấn × nhóm đăng tin. Trong nhóm đăng ít nhất 50 tin, mức chênh giảm từ **42,45** xuống **22,43 điểm phần trăm** sau khi loại các công ty có hơn 100 tin. [Q4](notebooks/02_analysis_q4_technology_demand_by_posting_volume.ipynb)
-5. **Hai bài toán dự đoán cho mức cải thiện khác nhau so với baseline của chính chúng (Q2 và Q6).** Trên các công ty giữ riêng để kiểm tra, Linear SVM dự đoán vai trò đạt Macro-F1 **0,859** (baseline đa số **0,223**). Data Analyst và Data Scientist là cặp bị nhầm nhiều nhất, với 48 lỗi hai chiều trong 796 tin test. Random Forest dự đoán cấp bậc đạt Macro-F1 **0,533** (baseline **0,475**). Với Associate, precision là **15,8%** và recall là **43,5%** tại ngưỡng mặc định. Kết quả Q6 phù hợp để cân nhắc tin nào cần rà lại nhãn và cho thấy rủi ro báo nhầm cao khi tự động gán nhãn. [Q2](notebooks/03_ml_q2_predict_job_role.ipynb) · [Q6](notebooks/03_ml_q6_predict_job_seniority.ipynb)
+5. **Kết quả dự đoán vai trò (Q2) và cấp bậc (Q6).** Trên các công ty giữ riêng để kiểm tra, Linear SVM dự đoán vai trò đạt Macro-F1 **0,859** (baseline đa số **0,223**). Data Analyst và Data Scientist là cặp bị nhầm nhiều nhất, với 48 lỗi hai chiều trong 796 tin test. Random Forest dự đoán cấp bậc đạt Macro-F1 **0,533** (baseline **0,475**). Với Associate, precision là **15,8%** và recall là **43,5%** tại ngưỡng mặc định. Q6 còn ở mức thử nghiệm, với 622 tin Mid senior bị dự đoán thành Associate trên test. [Q2](notebooks/03_ml_q2_predict_job_role.ipynb) · [Q6](notebooks/03_ml_q6_predict_job_seniority.ipynb)
 
 ### 5.2. Giới hạn
 
@@ -109,22 +113,22 @@ Mở [notebook tổng kết](notebooks/04_summary_and_reflection.ipynb) sau Q1�
 
 Khó khăn của Q1–Q2 là xác định nhãn vai trò và cách đếm kỹ năng từ văn bản có nhiều biến thể. Truy vấn tìm kiếm có thể chứa tên nghề ngoài ba vai trò nghiên cứu, còn các mục như `communication` và `communication skills` có thể làm thay đổi tỷ trọng kỹ năng mềm. Bản phân tích đối chiếu truy vấn với chức danh, suy vai trò bằng cụm từ cụ thể, rồi kiểm tra lại kết quả khi đổi từ điển, gộp mục kỹ năng lặp và gộp tin nghi đăng lại.
 
-Ở Q2, việc tách công ty và bộ kỹ năng trùng giữa train và test giúp đánh giá khả năng dự đoán trên tin từ công ty chưa thấy. Phân tích các lỗi Data Analyst–Data Scientist bổ sung cách đọc điểm Macro-F1 bằng nội dung công việc. Bài học từ hai câu là cần kiểm tra cách tạo nhãn và định nghĩa đại lượng trước khi diễn giải khác biệt giữa các nhóm.
+Ở Q2, mẫu được khử bộ kỹ năng trùng trước khi chia train/test theo công ty. Cách chia này giúp đánh giá khả năng dự đoán trên tin từ công ty chưa thấy. Phân tích các lỗi Data Analyst–Data Scientist bổ sung cách đọc điểm Macro-F1 bằng nội dung công việc. Bài học từ hai câu là cần kiểm tra cách tạo nhãn và định nghĩa đại lượng trước khi diễn giải khác biệt giữa các nhóm.
 
-Nhật ký ghi nhận việc tham khảo Antigravity về ODC-By và thiên lệch khi thu thập dữ liệu. Các lượt rà soát chung bằng ChatGPT có phần trực tiếp sửa Q1–Q2, phương pháp và diễn giải.
+Antigravity hỗ trợ giải thích ODC-By và thiên lệch thu thập dữ liệu cho mục 3.1. Codex trực tiếp bổ sung và sửa bootstrap của Q1, Pipeline, phân tích lỗi và hệ số của Q2. ChatGPT đã hiệu đính câu hỏi, đơn vị đo và diễn giải. Chi tiết nằm trong [nhật ký LLM](LLM_USAGE.md).
 
 #### Nguyễn Đức Duy Tân · Q3 và Q4
 
-Q3–Q4 cần xử lý sự phụ thuộc giữa nhiều tin cùng công ty. Với Q3, chênh lệch gộp giữa hai cấp bậc thay đổi khi xét từng vai trò. Với Q4, Python và R có thể cùng xuất hiện trong một tin, còn các tài khoản đăng nhiều đóng góp phần lớn số tin của một số nhóm. Bản phân tích vì vậy dùng bootstrap theo công ty, báo cả độ lớn chênh lệch lẫn khoảng tin cậy, và giữ hai chỉ báo Python–R cùng nhau trong mỗi lần lấy mẫu.
+Q3–Q4 cần xử lý sự phụ thuộc giữa nhiều tin cùng công ty. Với Q3, chênh lệch gộp giữa hai cấp bậc thay đổi khi xét từng vai trò. Với Q4, Python và R có thể cùng xuất hiện trong một tin, nên khi lấy mẫu cần giữ hai chỉ báo đi cùng tin đó. Bản phân tích vì vậy dùng bootstrap theo công ty và báo cả độ lớn chênh lệch lẫn khoảng tin cậy.
 
-Việc so sánh theo vai trò, quốc gia truy vấn và các ngưỡng nhóm đăng tin giúp kiểm tra kết luận phụ thuộc vào cơ cấu mẫu đến đâu. Khi loại công ty có hơn 100 tin, chênh lệch Python–R của nhóm đăng nhiều giảm rõ. Bài học rút ra là một chênh lệch toàn mẫu cần được đọc cùng đơn vị quan sát, cỡ mẫu và kết quả phân tầng.
+Việc so sánh theo vai trò, quốc gia truy vấn và các ngưỡng nhóm đăng tin giúp kiểm tra kết luận phụ thuộc vào cơ cấu mẫu đến đâu. Khi loại công ty có hơn 100 tin, chênh lệch Python–R của nhóm đăng nhiều giảm từ 42,45 còn 22,43 điểm phần trăm. Bài học rút ra là một chênh lệch toàn mẫu cần được đọc cùng đơn vị quan sát, cỡ mẫu và kết quả phân tầng.
 
-Nhật ký ghi nhận việc hỏi Antigravity về Cohen’s d, bootstrap, odds ratio, kiểm tra trùng và ngoại lai. Phương pháp hiện tại đã được sửa trong các lượt rà soát chung bằng ChatGPT.
+Antigravity được dùng để hỏi về Cohen’s d, bootstrap, odds ratio, kiểm tra trùng và ngoại lai. Trao đổi về CI theo Woolf và chi-square thuộc bản Q4 thử nghiệm. ChatGPT đã trực tiếp sửa phần khám phá, báo số tin, phương pháp và diễn giải của Q3–Q4, như ghi trong [nhật ký LLM](LLM_USAGE.md).
 
 #### Nguyễn Lê Anh Tuấn · Q5 và Q6
 
-Khó khăn của Q5 là phân biệt mối liên hệ giữa TTR và số mục kỹ năng với ảnh hưởng của độ dài mô tả. Bản phân tích làm sạch dòng giao diện, đếm số token, tính tương quan hạng riêng phần theo độ dài và kiểm tra TTR trên 100 token đầu của cùng tập tin. Hệ số thay đổi từ −0,376 xuống −0,011 sau khi xét độ dài, cho thấy việc định nghĩa biến đo ảnh hưởng lớn đến kết luận.
+Khó khăn của Q5 là phân biệt mối liên hệ giữa TTR và số mục kỹ năng với ảnh hưởng của độ dài mô tả. Bản phân tích làm sạch dòng giao diện, đếm số token, tính tương quan hạng riêng phần theo độ dài và kiểm tra TTR trên 100 token đầu của cùng tập tin. Hệ số chuyển từ −0,376 sang −0,011 sau khi xét độ dài, cho thấy cần xét độ dài trước khi diễn giải mối liên hệ TTR–số mục kỹ năng.
 
 Ở Q6, lớp Associate ít xuất hiện nên accuracy có thể che các lỗi quan trọng. Bản phân tích so sánh hai mô hình với baseline, chọn tham số bằng CV theo công ty trên train, rồi xem precision, recall và ví dụ dự đoán sai. Bài học từ hai câu là cần đối chiếu kết quả với cách tạo đặc trưng và mục đích sử dụng. Mô hình cấp bậc có nhiều ca báo nhầm, nên kết quả hiện tại cần được người đọc rà lại theo từng tin.
 
-Nhật ký ghi nhận việc dùng Antigravity để tìm hiểu phương pháp và tổ chức dự án. ChatGPT đã trực tiếp hỗ trợ sửa mã, biểu đồ, phương pháp, diễn giải và tài liệu của Q5–Q6, cùng các bước rà soát tích hợp.
+Antigravity hỗ trợ tìm hiểu Spearman, TTR, bootstrap, Pipeline và tổ chức dự án. ChatGPT trực tiếp sửa mã, biểu đồ, phương pháp, diễn giải của Q5–Q6 và tài liệu. Phạm vi hỗ trợ cùng cách kiểm chứng được ghi trong [nhật ký LLM](LLM_USAGE.md).

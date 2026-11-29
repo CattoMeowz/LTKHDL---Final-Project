@@ -1,37 +1,50 @@
-# LLM Usage Log (Nhật Ký Sử Dụng AI)
+# Nhật ký sử dụng LLM
 
-Nhật ký ghi các lần sử dụng LLM đáng kể, gồm công cụ, nội dung yêu cầu và cách áp dụng hoặc kiểm chứng.
+Nhật ký ghi công cụ, nội dung trao đổi hoặc yêu cầu, phần bài làm được hỗ trợ và cách kiểm chứng. Các mục được xếp theo người phụ trách trong [README](README.md#1-thành-viên-nhóm). Những yêu cầu kiểm tra toàn bài qua ChatGPT do Tuấn gửi được ghi theo phần việc liên quan.
 
-## Phạm vi hỗ trợ và đối chiếu với đề
+Antigravity được dùng để tham khảo khái niệm và cách triển khai. Codex và ChatGPT có các lượt trực tiếp viết hoặc sửa mã, biểu đồ, diễn giải và tài liệu, được nêu tại từng mục. Các lần chạy bằng công cụ được ghi rõ là kiểm chứng của công cụ.
 
-- Tuấn tham khảo Antigravity về Spearman, bootstrap, TTR, cách chia nhóm công ty, Pipeline và cách đọc tầm quan trọng đặc trưng. Các mục tương ứng bên dưới ghi nội dung trao đổi và cách áp dụng đã được lưu trong nhật ký.
-- Các lượt ChatGPT ngày 27 và 29/11 có phần công cụ trực tiếp viết hoặc sửa mã phân tích, biểu đồ, phương pháp, diễn giải và tài liệu. Các kết quả đã được chạy và đối chiếu với CSV như mô tả ở từng dòng.
-- Mục 6 của đề giới hạn LLM ở vai trò gia sư và yêu cầu thành viên tự viết phân tích, câu trả lời và phản ánh. Những phần công cụ đã trực tiếp soạn cần được người phụ trách đối chiếu với yêu cầu này trước khi nộp.
+## Võ Hoàng Phúc — Thu thập dữ liệu, Q1 và Q2
 
-Các lượt chạy do công cụ thực hiện được ghi là kiểm chứng của công cụ. Phần phản ánh cá nhân đã được nhóm cập nhật tại mục 5.4 của README. Mỗi thành viên chịu trách nhiệm về nội dung phần mình phụ trách và việc giải thích phương pháp, mã và kết quả khi hỏi đáp.
+| Ngày | Công cụ | Nội dung trao đổi hoặc yêu cầu | Phần hỗ trợ và cách kiểm chứng |
+|---|---|---|---|
+| 2026-11-11 | Antigravity | Giải thích giấy phép ODC-By và thiên lệch khi thu thập tin tuyển dụng bằng scraping, NER. | Tham khảo cho mục 3.1 về giấy phép và giới hạn mẫu. Đối chiếu phạm vi địa lý và thời gian với `search_country`, `first_seen`. |
+| 2026-11-25 | Codex | Kiểm tra bootstrap theo công ty của Q1 và các kịch bản khử trùng. | Codex bổ sung ô phân tích và sửa module thống kê. Công cụ kiểm tra dữ liệu nhỏ có công ty thiếu, vai trò vắng mặt, rồi chạy Q1 trên CSV gốc và lưu kết quả. |
+| 2026-11-26 | Codex | Đề xuất mô hình và quy trình dự đoán vai trò cho Q2. | Codex bổ sung nhãn suy từ tiêu đề, Pipeline TF-IDF, baseline, Logistic Regression, Linear SVM, CV theo công ty, phân tích lỗi và hệ số đặc trưng. |
+| 2026-11-27 | Codex | Đưa bước làm sạch kỹ năng Q2 vào scikit-learn Pipeline. | Codex bổ sung `normalize_skill_documents` và `FunctionTransformer` trước TF-IDF. Công cụ chạy notebook, kiểm tra đầu vào gốc, rỗng, thiếu và đối chiếu kết quả làm sạch với khóa nhận diện trùng. |
+| 2026-11-29 | ChatGPT | Kiểm tra nguồn, giấy phép, phạm vi thu thập và sửa động lực chọn dữ liệu ở mục 3.1. | Công cụ đối chiếu metadata Kaggle, ODC-By và ba CSV, cập nhật notebook cùng README. Công cụ viết lại động lực theo hướng tìm hiểu kỹ năng tuyển dụng và lựa chọn hướng học mà Tuấn đã thống nhất trong cuộc trao đổi. |
+| 2026-11-29 | ChatGPT | Kiểm tra câu hỏi Q1, đơn vị đo trên biểu đồ và phần diễn giải. | Công cụ chỉnh cách đặt câu hỏi, nhãn đơn vị và diễn giải. Q1 được công cụ chạy lại trên CSV gốc, đối chiếu kết quả với bản trước. |
 
-## Các lần sử dụng
+## Nguyễn Đức Duy Tân — Khám phá dữ liệu, Q3 và Q4
 
-| Ngày | Thành viên | Công cụ | Câu hỏi / Yêu cầu tra cứu | Cách áp dụng và kiểm chứng kết quả |
-|---|---|---|---|---|
-| 2026-11-27 | Võ Hoàng Phúc | Codex | Đưa làm sạch kỹ năng Q2 vào scikit-learn Pipeline | Bổ sung normalize_skill_documents trong src/text_processing.py, FunctionTransformer trước TF-IDF cho cả baseline và hai mô hình. X_train/X_test dùng job_skills gốc. Chạy toàn bộ notebook, kiểm tra dự đoán chuỗi gốc, rỗng, thiếu và đối chiếu kết quả làm sạch với khóa kiểm toán mẫu. |
-| 2026-11-26 | Võ Hoàng Phúc | Codex | Đề xuất mô hình ML cho Q2 | Bổ sung nhãn yếu từ tiêu đề sau khi kiểm tra search_position, Pipeline TF-IDF, baseline, Logistic Regression, Linear SVM, CV theo công ty, phân tích lỗi và hệ số. Sinh viên cần rà lại cách gán nhãn và diễn giải trước khi nộp. |
-| 2026-11-25 | Võ Hoàng Phúc | Codex | Rà soát bootstrap theo công ty và xử lý kịch bản khử trùng | Codex bổ sung cell,  sửa module thống kê. Kiểm tra tự động với dữ liệu nhỏ có công ty thiếu và vai trò vắng mặt. Đã chạy toàn bộ Q1 qua Jupyter trên CSV thực tế và lưu output. Sinh viên cần tự rà từng lệnh, viết nhận xét từ output và bổ sung cách đã kiểm chứng khi sử dụng trong bài nộp. |
-| 2026-11-10 và 2026-11-12 | Nguyễn Lê Anh Tuấn | Antigravity | Tham khảo cấu trúc repo, hỏi cách dùng Spearman và bootstrap CI, quan hệ giữa độ dài văn bản và TTR, bố cục biểu đồ và kiểm tra nhãn vai trò | Áp dụng vào khung repo, cách trích xuất văn bản và bảng chéo truy vấn–chức danh. Nhật ký ban đầu ghi nhận việc đối chiếu Mann–Whitney U và kiểm tra độ ổn định, cùng phát hiện truy vấn `Agricultural-Research Engineer` gây nhiễu. |
-| 2026-11-12 | Nguyễn Đức Duy Tân | Antigravity | Cách tính kích thước hiệu ứng Cohen's d cho hai nhóm có cỡ mẫu chênh lệch lớn và triển khai Bootstrap 95% CI | Tự viết hàm tính pooled standard deviation theo công thức chuẩn của Cohen, áp dụng tái lấy mẫu 1.000 lần và đối chiếu với kiểm định phi tham số Mann-Whitney U |
-| 2026-11-13 | Nguyễn Đức Duy Tân | Antigravity | Công thức tính tỷ số ưu thế (Odds Ratio) kèm khoảng tin cậy 95% (Woolf method) và kiểm định Chi-square độc lập cho bảng chéo | Xây dựng hàm tính OR kèm sai số chuẩn log-odds, kiểm tra điều kiện kỳ vọng với scipy.stats.chi2_contingency và đối chiếu khi thay đổi ngưỡng phân loại quy mô công ty |
-| 2026-11-20 | Nguyễn Lê Anh Tuấn | Antigravity | Hỏi về Pipeline, GroupShuffleSplit, StratifiedGroupKFold, ma trận dense và cách diễn giải tầm quan trọng đặc trưng | Tham khảo cho cách tổ chức ColumnTransformer, chọn tham số trên train và giữ test riêng. Nội dung về HistGradientBoosting thuộc giai đoạn thử nghiệm. Bản Q6 hiện tại so sánh Logistic Regression và Random Forest. |
-| 2026-11-27 | Nguyễn Lê Anh Tuấn | ChatGPT | Đối chiếu Q5 với đề, kiểm tra phép ghép và bootstrap, rà kết quả Q5–Q6 | Phần rà soát tập trung vào khóa `job_link`, số dòng, nhãn biểu đồ và sự nhất quán giữa kết luận với output. Trong lượt hỗ trợ, công cụ trực tiếp sửa mã, biểu đồ và diễn giải. Công cụ đã thử khóa trùng, thiếu, rỗng, chạy notebook trên ba CSV và cập nhật số liệu README. |
-| 2026-11-11 | Võ Hoàng Phúc | Antigravity | Giải thích điều khoản giấy phép ODC-By và các dạng thiên lệch (bias) thường gặp khi thu thập dữ liệu tuyển dụng bằng scraping/NER | Tổng hợp vào mục 3.1 (bản quyền và giới hạn dữ liệu) và đối chiếu trực tiếp với phân bố `search_country`, `first_seen` trong bộ dữ liệu |
-| 2026-11-12 | Nguyễn Đức Duy Tân | Antigravity | Hỏi cách kiểm tra trùng lặp ngữ nghĩa (cross-posting) và phát hiện khuyết ẩn trong chuỗi văn bản bằng pandas | Áp dụng `duplicated(subset=...)` cho `(job_title, company, job_location)` và kiểm tra regex xóa `"Show more/Show less"`, tự đối chiếu kết quả trên 12.217 dòng |
-| 2026-11-12 | Nguyễn Đức Duy Tân | Antigravity | Giải thích tiêu chí phân biệt ngoại lai thật vs lỗi dữ liệu bằng IQR/Z-score và lý do dùng tương quan Spearman cho phân phối lệch phải | Tự tính bảng thống kê `skew`, `Outliers (IQR)`, `Outliers (\|Z\|>3)` và kiểm chứng trực quan qua histogram của `skill_count`, `word_count`, `ttr` |
-| 2026-11-29 | Nguyễn Lê Anh Tuấn (đề nghị rà soát bản tích hợp) | ChatGPT | Đối chiếu từng yêu cầu của đề với phần thu thập, khám phá, Q1–Q6 và tổng kết | Tuấn yêu cầu rà soát bản tích hợp của nhóm. Các mục theo từng phần bên dưới ghi cụ thể những nội dung công cụ đã sửa và kiểm chứng, gồm mã, phương pháp, biểu đồ và diễn giải. |
-| 2026-11-29 | Nhóm | ChatGPT | Kiểm tra và hiệu đính thông tin nguồn, giấy phép và phạm vi thu thập ở mục 3.1 | Công cụ đối chiếu metadata Kaggle, văn bản ODC-By và ba CSV gốc, rồi cập nhật thông tin nguồn trong notebook và README. |
-| 2026-11-29 | Nhóm | ChatGPT | Rà soát và cải thiện mục 3.2 theo các tiêu chí trong đề | Công cụ trực tiếp bổ sung kiểm tra cấu trúc, khóa, ngoại lai và dữ liệu khuyết, chỉnh mã khám phá và hiệu đính nhận xét theo đầu ra. Notebook được chạy lại trên ba CSV gốc. |
-| 2026-11-29 | Nhóm | ChatGPT | Rà soát và hiệu chỉnh câu hỏi nghiên cứu, động lực và Pipeline theo mục 3.3 | Công cụ trực tiếp hiệu chỉnh cách diễn đạt Q1, Q3, Q4 và Q5, đồng bộ bảng câu hỏi, đưa bước suy vai trò và xử lý quốc gia khuyết vào Pipeline Q6 và kiểm tra đầu vào thô. |
-| 2026-11-29 | Nhóm | ChatGPT | Đối chiếu phần phân tích từng câu với mục 3.4 | Công cụ trực tiếp sửa đơn vị và mô tả hình ở Q1, bổ sung nhật ký số tin và hiệu đính diễn giải ở Q3, làm rõ mẫu phân tầng Q4. Đã chạy lại Q1, Q3 và Q4 trên CSV gốc và đối chiếu kết quả với bản trước. |
-| 2026-11-29 | Nhóm | ChatGPT | Tập hợp §3.5 vào notebook và rà văn phong các notebook | Công cụ chuyển nội dung tổng kết có sẵn trong README sang notebook, đối chiếu với kết quả lưu, kiểm tra liên kết và báo các đoạn diễn đạt cần nhóm rà lại. |
-| 2026-11-29 | Nhóm | ChatGPT | Hoàn thiện thông tin bàn giao, phạm vi LLM và khả năng tái lập | Công cụ ghi xác nhận dataset đã được duyệt theo thông tin nhóm cung cấp, hiệu đính mô tả phương pháp, thêm notebook tổng kết vào thứ tự đọc và cố định phiên bản dữ liệu cùng các thư viện trực tiếp theo môi trường đã kiểm chứng. |
-| 2026-11-29 | Nhóm | ChatGPT | Soạn dự thảo phản ánh theo kết quả đã có | Công cụ đề xuất các khó khăn, cách xử lý và bài học dựa trên notebook và nhật ký. Đây là bước soạn dự thảo ban đầu. Sau đó nhóm đã biên tập phần phản ánh trong README và cập nhật liên kết ở notebook tổng kết. |
-| 2026-11-29 | Nhóm | ChatGPT | Biên tập nhật ký và rà bản main sau khi tích hợp | Công cụ làm rõ các mục Tuấn tham khảo phương pháp và các lượt hỗ trợ trực tiếp, giữ thông tin về mã và diễn giải đã được công cụ sửa. Khi đối chiếu README với Q4, sửa mô tả khoảng tin cậy để phân biệt chênh lệch Python–R và odds ratio dạng ước lượng điểm. |
-| 2026-11-29 | Nhóm | ChatGPT | Sửa mục động lực chọn dữ liệu và rà cách diễn giải trong repo | Công cụ viết lại mục động lực theo hướng nhóm đã thống nhất, kiểm tra các notebook và đối chiếu phần tổng kết với kết quả đã lưu. Mã phân tích và kết quả không thay đổi. |
+| Ngày | Công cụ | Nội dung trao đổi hoặc yêu cầu | Phần hỗ trợ và cách kiểm chứng |
+|---|---|---|---|
+| 2026-11-12 | Antigravity | Cách tính Cohen’s d khi hai nhóm có cỡ mẫu chênh lệch và cách lập bootstrap CI 95%. | Tham khảo công thức độ lệch chuẩn gộp và bootstrap cho Q3. Bản thử dùng 1.000 lượt và đối chiếu Mann–Whitney U. Bản Q3 hiện tại dùng 2.000 lượt bootstrap theo công ty, báo chênh lệch trung bình, Cohen’s d và CI. |
+| 2026-11-12 | Antigravity | Cách tìm tin nghi đăng lại và giá trị khuyết ẩn trong văn bản bằng pandas. | Áp dụng đối chiếu bộ ba `(job_title, company, job_location)` và kiểm tra dòng giao diện `Show more/Show less` trên 12.217 tin. Bộ ba trùng là dấu hiệu nhận diện tin nghi đăng lại. |
+| 2026-11-12 | Antigravity | Cách dùng IQR, z-score để kiểm tra ngoại lai và lý do dùng Spearman cho biến lệch phải. | Tham khảo để lập thống kê độ lệch, số điểm ngoài ngưỡng IQR hoặc z-score và xem biểu đồ phân bố của `skill_count`, `word_count`, `ttr`. |
+| 2026-11-13 | Antigravity | Cách tính odds ratio, CI theo Woolf và kiểm định chi-square cho bảng chéo. | Tham khảo ở bản Q4 thử nghiệm. Bản hiện tại báo OR biên dạng ước lượng điểm và dùng bootstrap theo công ty cho CI của chênh lệch Python–R, giữ hai chỉ báo trong cùng một tin. |
+| 2026-11-29 | ChatGPT | Kiểm tra cấu trúc, kiểu dữ liệu, khóa nối, ngoại lai, dữ liệu khuyết và quan hệ giữa các cột ở mục 3.2. | Công cụ bổ sung mã kiểm tra, chỉnh phần khám phá và nhận xét theo đầu ra, rồi chạy lại notebook trên ba CSV gốc. |
+| 2026-11-29 | ChatGPT | Làm rõ câu hỏi Q3–Q4, kiểm tra số tin sau xử lý và phạm vi các bảng phân tầng. | Công cụ chỉnh câu hỏi, bổ sung báo số tin ở Q3 và diễn giải mẫu vai trò × nhóm đăng tin ở Q4. Công cụ chạy lại Q3–Q4, đối chiếu kết quả và sửa mô tả CI trong README cho khớp với chênh lệch Python–R. |
+
+## Nguyễn Lê Anh Tuấn — Q5, Q6 và tổ chức mã dùng chung
+
+| Ngày | Công cụ | Nội dung trao đổi hoặc yêu cầu | Phần hỗ trợ và cách kiểm chứng |
+|---|---|---|---|
+| 2026-11-10 và 2026-11-12 | Antigravity | Tham khảo cấu trúc repo, Spearman, bootstrap CI, quan hệ độ dài–TTR, bố cục biểu đồ và cách kiểm tra nhãn vai trò. | Tham khảo cho tổ chức mã, trích xuất văn bản và bảng đối chiếu truy vấn–chức danh. Trao đổi ban đầu có Mann–Whitney U và truy vấn `Agricultural-Research Engineer`. Q5 hiện tại dùng tương quan hạng riêng phần theo độ dài và kiểm tra TTR trên 100 token đầu. |
+| 2026-11-20 | Antigravity | Hỏi về Pipeline, GroupShuffleSplit, StratifiedGroupKFold, ma trận dense và cách đọc tầm quan trọng đặc trưng. | Tham khảo cách tổ chức ColumnTransformer, chia công ty và chọn tham số trên train. HistGradientBoosting thuộc giai đoạn thử nghiệm. Q6 hiện tại so sánh Logistic Regression và Random Forest. |
+| 2026-11-27 | ChatGPT | Kiểm tra phép ghép, bootstrap và kết quả Q5–Q6. | Công cụ trực tiếp sửa mã, biểu đồ và diễn giải. Công cụ thử khóa trùng, thiếu, rỗng, chạy hai notebook trên CSV gốc và cập nhật số liệu README. |
+| 2026-11-29 | ChatGPT | Làm rõ câu hỏi Q5, đưa bước suy vai trò và xử lý quốc gia khuyết vào Pipeline Q6. | Công cụ chỉnh câu hỏi và Pipeline, kiểm tra đầu vào thô cùng cách xử lý tiêu đề hoặc quốc gia khuyết. Việc chọn tham số vẫn dùng CV trên train và chia theo công ty. |
+
+## Tài liệu và kiểm tra toàn bài
+
+Các yêu cầu dưới đây do Tuấn gửi và liên quan đến nhiều phần bài làm.
+
+| Ngày | Công cụ | Nội dung trao đổi hoặc yêu cầu | Phần hỗ trợ và cách kiểm chứng |
+|---|---|---|---|
+| 2026-11-29 | ChatGPT | Đối chiếu bản hiện có với các mục 3.1–3.5 của đề. | Công cụ đọc đề, README, các notebook và mã dùng chung để kiểm tra phần còn thiếu. Các thay đổi phân tích được ghi tại mục của người phụ trách ở trên. |
+| 2026-11-29 | ChatGPT | Tạo notebook tổng kết và kiểm tra cách diễn đạt, liên kết. | Công cụ chuyển nội dung tổng kết từ README sang `04_summary_and_reflection.ipynb`, đối chiếu số liệu với kết quả lưu và kiểm tra liên kết. |
+| 2026-11-29 | ChatGPT | Hoàn thiện hướng dẫn chạy, thông tin phê duyệt dataset và phiên bản dữ liệu, thư viện. | Công cụ ghi xác nhận phê duyệt theo thông tin Tuấn cung cấp, bổ sung thứ tự chạy notebook, cố định dataset phiên bản 2 và các thư viện trực tiếp theo môi trường đã kiểm chứng. |
+| 2026-11-29 | ChatGPT | Soạn dự thảo phản ánh dựa trên bài làm và nhật ký đã có. | Công cụ đề xuất khó khăn, cách xử lý và bài học từ notebook. Sau đó các phần phản ánh trong README đã được biên tập, notebook tổng kết liên kết tới mục 5.4 của README. |
+| 2026-11-29 | ChatGPT | Biên tập nhật ký, đối chiếu phân công với README và kiểm tra các đoạn diễn giải còn bất nhất. | Công cụ sắp xếp nhật ký theo phần việc, làm rõ phương pháp ở bản thử và bản hiện tại, sửa cách mô tả tương quan Q5, khử trùng Q2 và CI Q4, rồi kiểm tra tính hợp lệ của notebook và liên kết. |
+
+Mục 6 của đề yêu cầu thành viên tự viết phân tích, câu trả lời và phản ánh. Các phần có LLM trực tiếp soạn được ghi trong nhật ký để người phụ trách đối chiếu với yêu cầu này và chịu trách nhiệm về bản nộp.
