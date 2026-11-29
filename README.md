@@ -10,14 +10,14 @@
 ---
 
 ## 2. Bảng Phân Công Nhiệm Vụ & Danh Sách 6 Câu Hỏi Nghiên Cứu
-Nhóm thống nhất danh sách 6 câu hỏi nghiên cứu, phân chia đồng đều mỗi thành viên 2 câu (trong đó nhóm có 2 câu hỏi Machine Learning chuyên sâu, vượt yêu cầu tối thiểu của đề bài):
+Nhóm có sáu câu hỏi nghiên cứu, mỗi thành viên phụ trách hai câu. Q2 và Q6 sử dụng mô hình học máy.
 
 | STT | Thành viên | Loại câu hỏi | Câu hỏi nghiên cứu | Tiêu chí chiều sâu | File Notebook phụ trách |
 |:---:|:---|:---:|:---|:---:|:---|
 | **Q1** | **Võ Hoàng Phúc** (24120123) | Non-ML | Sau khi chuẩn hóa vai trò (Data Scientist, Data Engineer, Data Analyst), tỷ lệ kỹ năng mềm so với tổng kỹ năng khác nhau thế nào giữa các vai trò, và khác biệt đó có giữ nguyên giữa các quốc gia và các level không? | **D1, D3, D4, D5, D6** | `notebooks/02_analysis_q1_soft_skills_by_role.ipynb` |
 | **Q2** | **Võ Hoàng Phúc** (24120123) | **ML** | Từ bộ kỹ năng của một tin tuyển dụng, có thể dự đoán vai trò (Data Scientist, Data Engineer, Data Analyst) không? Kỹ năng nào phân biệt rõ nhất, và cặp vai trò nào dễ bị nhầm nhất? | **Đủ 6 yêu cầu ML** (Multiclass, Anti-leakage, GroupSplit, Pipeline, Tuning, Error, Interpretation) | `notebooks/03_ml_q2_predict_job_role.ipynb` |
 | **Q3** | **Nguyễn Đức Duy Tân** (24120135) | Non-ML | Số mục kỹ năng phân biệt trên mỗi tin chênh lệch bao nhiêu và theo chiều nào giữa Mid senior và Associate trong từng vai trò? Độ chênh có ý nghĩa thống kê và đáng kể về độ lớn không? | **D1, D3, D4, D5** (Ghép dữ liệu, số mục phân biệt, phân tầng, CI theo công ty và Cohen’s d) | `notebooks/02_analysis_q3_skill_count_by_seniority.ipynb` |
-| **Q4** | **Nguyễn Đức Duy Tân** (24120135) | Non-ML | Tỷ lệ yêu cầu Python, R, SQL, PowerBI, Tableau khác nhau thế nào giữa các phân khúc công ty, và ưu thế của Python so với R có đồng nhất sau khi kiểm soát vai trò hoặc quốc gia, và khi đổi ngưỡng lọc không? | **D1, D3, D4, D5, D6** (Ghép dữ liệu, chỉ báo công nghệ, phân tầng, CI theo công ty, kiểm tra độ nhạy) | `notebooks/02_analysis_q4_technology_demand_by_posting_volume.ipynb` |
+| **Q4** | **Nguyễn Đức Duy Tân** (24120135) | Non-ML | Tỷ lệ yêu cầu Python, R, SQL, PowerBI, Tableau khác nhau thế nào giữa các phân khúc công ty, và ưu thế của Python so với R có đồng nhất khi phân tầng theo vai trò hoặc quốc gia truy vấn và khi đổi ngưỡng chia nhóm theo số tin đăng không? | **D1, D3, D4, D5, D6** (Ghép dữ liệu, chỉ báo công nghệ, phân tầng, CI theo công ty, kiểm tra độ nhạy) | `notebooks/02_analysis_q4_technology_demand_by_posting_volume.ipynb` |
 | **Q5** | **Nguyễn Lê Anh Tuấn** (24120153) | Non-ML | Độ dài và độ đa dạng từ vựng của mô tả tin tuyển dụng liên hệ thế nào với số mục kỹ năng trích xuất? Độ dài, số mục kỹ năng và tương quan độ dài–số mục khác nhau thế nào giữa nhóm công ty đăng nhiều và đăng ít? | **D1, D3, D4, D5, D6** (Ghép dữ liệu, TTR, điều chỉnh theo độ dài, bootstrap theo công ty, kiểm tra độ bền) | `notebooks/02_analysis_q5_description_length_vocabulary_and_skill_count.ipynb` |
 | **Q6** | **Nguyễn Lê Anh Tuấn** (24120153) | **ML** | Từ kỹ năng, vai trò và quốc gia, có dự đoán được job_level (Mid-Senior vs Associate) không, và kỹ năng nào tạo ranh giới rõ nhất giữa hai cấp bậc? | **Đủ 6 yêu cầu ML** (Binary classification, Anti-leakage, GroupSplit, Pipeline, Tuning, Error, Permutation) | `notebooks/03_ml_q6_predict_job_seniority.ipynb` |
 
@@ -27,6 +27,7 @@ Nhóm thống nhất danh sách 6 câu hỏi nghiên cứu, phân chia đồng �
 - **Tên dataset:** [Data Science Job Postings & Skills (2024)](https://www.kaggle.com/datasets/asaniczka/data-science-job-postings-and-skills)
 - **Tác giả bộ dữ liệu:** `asaniczka` (Kaggle). Tin tuyển dụng gốc đến từ LinkedIn.
 - **Phiên bản sử dụng:** Phiên bản 2, ngày 06/02/2024 theo [metadata Kaggle](https://www.kaggle.com/api/v1/datasets/view/asaniczka/data-science-job-postings-and-skills).
+- **Phê duyệt dataset.** Bộ dữ liệu đã được giảng viên duyệt qua form đăng ký dataset của lớp, theo xác nhận của nhóm.
 - **Giấy phép:** [Open Data Commons Attribution License 1.0 (ODC-By)](https://opendatacommons.org/licenses/by/1-0/).
 - **Các nghiên cứu công khai hiện có:**
   1. [Data Science Job Postings 2024 (Part I)](https://flazoukie.github.io/data-blog/posts/job_postings_analysis_part1.html) khám phá chức danh, công ty và địa điểm.
@@ -62,7 +63,7 @@ và đặt ba CSV sau vào `data/raw/`. Thư mục này được Git bỏ qua.
 - `job_summary.csv`
 
 Trong JupyterLab, mở từng notebook và chọn **Restart Kernel and Run All Cells**.
-Các notebook đọc dữ liệu gốc theo thứ tự dưới đây.
+Bảy notebook đầu đọc dữ liệu gốc. Đọc notebook tổng kết ở cuối danh sách.
 1. `notebooks/01_collection_exploration.ipynb` (Khám phá chung)
 2. `notebooks/02_analysis_q1_soft_skills_by_role.ipynb` (Phân tích Q1 - Phúc)
 3. `notebooks/02_analysis_q3_skill_count_by_seniority.ipynb` (Phân tích Q3 - Tân)
@@ -70,6 +71,9 @@ Các notebook đọc dữ liệu gốc theo thứ tự dưới đây.
 5. `notebooks/02_analysis_q5_description_length_vocabulary_and_skill_count.ipynb` (Phân tích Q5 - Tuấn)
 6. `notebooks/03_ml_q2_predict_job_role.ipynb` (Machine Learning Q2 - Phúc)
 7. `notebooks/03_ml_q6_predict_job_seniority.ipynb` (Machine Learning Q6 - Tuấn)
+8. `notebooks/04_summary_and_reflection.ipynb` (Tổng kết, chỉ gồm Markdown)
+
+`src/download_data.py` tải cố định phiên bản 2. Khi tải thủ công, chọn cùng phiên bản trên Kaggle. `environment.yml` cố định các phiên bản Python và thư viện trực tiếp đã được kiểm chứng trên Windows. Các phụ thuộc gián tiếp vẫn do Conda và pip giải quyết.
 
 Các hình PNG xuất từ Q6 được lưu trong `data/processed/figures/`.
 
@@ -99,16 +103,28 @@ Mở [notebook tổng kết](notebooks/04_summary_and_reflection.ipynb) sau Q1�
 
 ### 5.4. Phản ánh cá nhân
 
-Mỗi thành viên tự viết đoạn của mình. Nêu một khó khăn cụ thể, cách đã xử lý và kiểm tra, điều học được và việc sử dụng LLM thực tế. Đối chiếu phần khai báo với [LLM_USAGE.md](LLM_USAGE.md).
+**Dự thảo chờ từng thành viên xác nhận.** Các đoạn dưới đây được tổng hợp từ notebook và nhật ký LLM. Mỗi người cần sửa theo trải nghiệm thực tế và phần việc mình trực tiếp thực hiện trước khi nộp.
 
 #### Võ Hoàng Phúc · Q1 và Q2
 
-*Chờ Phúc tự viết phản ánh. Gợi ý chọn một việc mình trực tiếp làm ở Q1–Q2, chẳng hạn kiểm tra từ điển kỹ năng mềm hoặc nhãn vai trò từ tiêu đề. Điều gì khó, mình đã thử và kiểm chứng cách xử lý ra sao, và bài học là gì? Nếu dùng LLM, ghi công cụ, nội dung đã hỏi và cách kiểm tra phần áp dụng.*
+Khó khăn của Q1–Q2 là xác định nhãn vai trò và cách đếm kỹ năng từ văn bản có nhiều biến thể. Truy vấn tìm kiếm có thể chứa tên nghề ngoài ba vai trò nghiên cứu, còn các mục như `communication` và `communication skills` có thể làm thay đổi tỷ trọng kỹ năng mềm. Bản phân tích đối chiếu truy vấn với chức danh, suy vai trò bằng cụm từ cụ thể, rồi kiểm tra lại kết quả khi đổi từ điển, gộp mục kỹ năng lặp và gộp tin nghi đăng lại.
+
+Ở Q2, việc tách công ty và bộ kỹ năng trùng giữa train và test giúp đánh giá khả năng dự đoán trên tin từ công ty chưa thấy. Phân tích các lỗi Data Analyst–Data Scientist bổ sung cách đọc điểm Macro-F1 bằng nội dung công việc. Bài học từ hai câu là cần kiểm tra cách tạo nhãn và định nghĩa đại lượng trước khi diễn giải khác biệt giữa các nhóm.
+
+Nhật ký ghi nhận việc tham khảo Antigravity về ODC-By và thiên lệch khi thu thập dữ liệu. Các lượt rà soát chung bằng ChatGPT có phần trực tiếp sửa Q1–Q2, phương pháp và diễn giải. Phản ánh cuối cần ghi rõ phần nào đã được Phúc tự chạy, kiểm tra hoặc thực hiện lại sau hỗ trợ này.
 
 #### Nguyễn Đức Duy Tân · Q3 và Q4
 
-*Chờ Tân tự viết phản ánh. Gợi ý chọn một việc mình trực tiếp làm ở Q3–Q4, chẳng hạn chọn đại lượng so sánh cấp bậc hoặc kiểm tra ảnh hưởng của nhóm đăng nhiều. Nêu khó khăn, cách kiểm chứng quyết định và điều mình học được. Nếu dùng LLM, ghi công cụ, nội dung đã hỏi và cách kiểm tra phần áp dụng.*
+Q3–Q4 cần xử lý sự phụ thuộc giữa nhiều tin cùng công ty. Với Q3, chênh lệch gộp giữa hai cấp bậc thay đổi khi xét từng vai trò. Với Q4, Python và R có thể cùng xuất hiện trong một tin, còn các tài khoản đăng nhiều đóng góp phần lớn số tin của một số nhóm. Bản phân tích vì vậy dùng bootstrap theo công ty, báo cả độ lớn chênh lệch lẫn khoảng tin cậy, và giữ hai chỉ báo Python–R cùng nhau trong mỗi lần lấy mẫu.
+
+Việc so sánh theo vai trò, quốc gia truy vấn và các ngưỡng nhóm đăng tin giúp kiểm tra kết luận phụ thuộc vào cơ cấu mẫu đến đâu. Khi loại công ty có hơn 100 tin, chênh lệch Python–R của nhóm đăng nhiều giảm rõ. Bài học rút ra là một chênh lệch toàn mẫu cần được đọc cùng đơn vị quan sát, cỡ mẫu và kết quả phân tầng.
+
+Nhật ký ghi nhận việc hỏi Antigravity về Cohen’s d, bootstrap, odds ratio, kiểm tra trùng và ngoại lai. Phương pháp hiện tại đã được sửa trong các lượt rà soát chung bằng ChatGPT. Phản ánh cuối cần phân biệt các cách đã thử trước đây với phương pháp đang nộp và xác nhận phần Tân đã trực tiếp kiểm chứng.
 
 #### Nguyễn Lê Anh Tuấn · Q5 và Q6
 
-*Chờ Tuấn tự viết phản ánh. Gợi ý chọn một việc mình trực tiếp làm ở Q5–Q6, chẳng hạn tách ảnh hưởng của độ dài khỏi TTR hoặc đọc lỗi dự đoán lớp Associate. Nêu vướng mắc, cách kiểm tra và điều mình học được. Đối chiếu nhật ký để mô tả đúng phần LLM giải thích và phần công cụ trực tiếp hỗ trợ sửa.*
+Khó khăn của Q5 là phân biệt mối liên hệ giữa TTR và số mục kỹ năng với ảnh hưởng của độ dài mô tả. Bản phân tích làm sạch dòng giao diện, đếm số token, tính tương quan hạng riêng phần theo độ dài và kiểm tra TTR trên 100 token đầu của cùng tập tin. Hệ số thay đổi từ −0,376 xuống −0,011 sau khi xét độ dài, cho thấy việc định nghĩa biến đo ảnh hưởng lớn đến kết luận.
+
+Ở Q6, lớp Associate ít xuất hiện nên accuracy có thể che các lỗi quan trọng. Bản phân tích so sánh hai mô hình với baseline, chọn tham số bằng CV theo công ty trên train, rồi xem precision, recall và ví dụ dự đoán sai. Bài học từ hai câu là cần đối chiếu kết quả với cách tạo đặc trưng và mục đích sử dụng. Mô hình cấp bậc có nhiều ca báo nhầm, nên kết quả hiện tại cần được người đọc rà lại theo từng tin.
+
+Nhật ký ghi nhận việc dùng Antigravity để tìm hiểu phương pháp và tổ chức dự án. ChatGPT đã trực tiếp hỗ trợ sửa mã, biểu đồ, phương pháp, diễn giải và tài liệu của Q5–Q6, cùng các bước rà soát tích hợp. Phản ánh cuối cần bổ sung những kiểm tra Tuấn thực sự tự làm và cách xử lý lại các phần được công cụ hỗ trợ theo quy định của đề.

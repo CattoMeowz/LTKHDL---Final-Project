@@ -1,6 +1,16 @@
 # LLM Usage Log (Nhật Ký Sử Dụng AI)
 
-Mỗi thành viên có trách nhiệm ghi nhận các lần tham khảo công cụ LLM (ChatGPT, Claude, Gemini, Copilot...) phục vụ mục đích giải thích khái niệm, gỡ lỗi cú pháp hoặc tìm hiểu hàm thư viện.
+Nhật ký ghi các lần sử dụng LLM đáng kể, gồm công cụ, nội dung yêu cầu và cách áp dụng hoặc kiểm chứng.
+
+## Phạm vi hỗ trợ và đối chiếu với đề
+
+- Các lượt Antigravity trong bảng ghi nhận việc hỏi về thư viện, phương pháp và khung dự án theo nội dung đã lưu trong nhật ký.
+- Các lượt ChatGPT ngày 27 và 29/11 có phần công cụ trực tiếp viết hoặc sửa mã phân tích, biểu đồ, phương pháp, diễn giải và tài liệu. Các kết quả đã được chạy và đối chiếu với CSV như mô tả ở từng dòng.
+- Mục 6 của đề giới hạn LLM ở vai trò gia sư và yêu cầu thành viên tự viết phân tích, câu trả lời và phản ánh. Những phần công cụ đã trực tiếp soạn cần được người phụ trách đối chiếu với yêu cầu này trước khi nộp.
+
+Việc tự thực hiện lại của từng thành viên sẽ được ghi sau khi có xác nhận cụ thể. Các lượt chạy do công cụ thực hiện được ghi đúng là kiểm chứng của công cụ.
+
+## Các lần sử dụng
 
 | Ngày | Thành viên | Công cụ | Câu hỏi / Yêu cầu tra cứu | Cách áp dụng và kiểm chứng kết quả |
 |---|---|---|---|---|
@@ -18,3 +28,5 @@ Mỗi thành viên có trách nhiệm ghi nhận các lần tham khảo công c�
 | 2026-11-29 | Nhóm | ChatGPT | Rà soát và hiệu chỉnh câu hỏi nghiên cứu, động lực và Pipeline theo mục 3.3 | Công cụ trực tiếp hiệu chỉnh cách diễn đạt Q1, Q3, Q4 và Q5, đồng bộ bảng câu hỏi, đưa bước suy vai trò và xử lý quốc gia khuyết vào Pipeline Q6 và kiểm tra đầu vào thô. |
 | 2026-11-29 | Nhóm | ChatGPT | Đối chiếu phần phân tích từng câu với mục 3.4 | Công cụ trực tiếp sửa đơn vị và mô tả hình ở Q1, bổ sung nhật ký số tin và hiệu đính diễn giải ở Q3, làm rõ mẫu phân tầng Q4. Đã chạy lại Q1, Q3 và Q4 trên CSV gốc và đối chiếu kết quả với bản trước. |
 | 2026-11-29 | Nhóm | ChatGPT | Tập hợp §3.5 vào notebook và rà văn phong các notebook | Công cụ chuyển nội dung tổng kết có sẵn trong README sang notebook, đối chiếu với kết quả lưu, kiểm tra liên kết và báo các đoạn diễn đạt cần nhóm rà lại. |
+| 2026-11-29 | Nhóm | ChatGPT | Hoàn thiện thông tin bàn giao, phạm vi LLM và khả năng tái lập | Công cụ ghi xác nhận dataset đã được duyệt theo thông tin nhóm cung cấp, hiệu đính mô tả phương pháp, thêm notebook tổng kết vào thứ tự đọc và cố định phiên bản dữ liệu cùng các thư viện trực tiếp theo môi trường đã kiểm chứng. |
+| 2026-11-29 | Nhóm | ChatGPT | Soạn dự thảo phản ánh theo kết quả đã có | Theo yêu cầu của nhóm, công cụ đề xuất các khó khăn, cách xử lý và bài học dựa trên notebook và nhật ký. Các đoạn được đánh dấu dự thảo chờ từng thành viên xác nhận, chưa xác nhận đó là trải nghiệm trực tiếp của cá nhân. |

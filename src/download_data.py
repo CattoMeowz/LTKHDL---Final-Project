@@ -10,27 +10,28 @@ Prerequisites:
   2. Run:
      python src/download_data.py
 """
-import os
 import subprocess
 import sys
 from pathlib import Path
 
 DATASET = "asaniczka/data-science-job-postings-and-skills"
+DATASET_VERSION = 2
 ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "data" / "raw"
 
 
 def main():
     RAW_DIR.mkdir(parents=True, exist_ok=True)
-    print(f"Downloading dataset '{DATASET}' into {RAW_DIR}...")
+    print(f"Downloading dataset '{DATASET}', version {DATASET_VERSION}, into {RAW_DIR}...")
     try:
         subprocess.run(
             [
+                sys.executable,
+                "-m",
                 "kaggle",
                 "datasets",
                 "download",
-                "-d",
-                DATASET,
+                f"{DATASET}/{DATASET_VERSION}",
                 "-p",
                 str(RAW_DIR),
                 "--unzip",
@@ -44,14 +45,13 @@ def main():
                 print(f"  - {p.name} ({size_mb:.2f} MB)")
     except FileNotFoundError:
         print(
-            "ERROR: 'kaggle' CLI command not found. "
-            "Please ensure you have activated your conda environment (`conda activate csc17104-project`) "
-            "and that 'kaggle' package is installed via pip."
+            "ERROR: Unable to start the dataset downloader. "
+            "Please activate the project environment and install its dependencies."
         )
         sys.exit(1)
     except subprocess.CalledProcessError as e:
         print(f"ERROR downloading dataset: {e}")
-        print("Check if ~/.kaggle/kaggle.json exists and has valid credentials.")
+        print("Check the Kaggle error above, the project environment and your Kaggle credentials.")
         sys.exit(1)
 
 
