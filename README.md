@@ -1,136 +1,105 @@
-# CSC17104 Final Project - Khảo Sát Nhu Cầu Kỹ Năng & Cơ Hội Việc Làm Ngành Khoa Học Dữ Liệu
+# CSC17104 Final Project: Kỹ năng và cơ hội việc làm ngành khoa học dữ liệu
 
-## 1. Thành Viên Nhóm
+## 1. Thành viên nhóm
 
-| Họ và Tên | MSSV | Vai trò | GitHub |
+| Họ và tên | MSSV | Phụ trách | GitHub |
 |---|---|---|---|
-| **Nguyễn Lê Anh Tuấn** | **24120153** | Thành viên (Q5 Non-ML, Q6 ML, Tổ chức mã dùng chung) | `@CattoMeowz` |
-| **Võ Hoàng Phúc** | **24120123** | Thành viên (Q1 Non-ML, Q2 ML, Mục 3.1 Data Collection) | `@DoranUwU` |
-| **Nguyễn Đức Duy Tân** | **24120135** | Thành viên (Q3 Non-ML, Q4 Non-ML, Mục 3.2 Data Exploration) | `@zetomis` |
+| Nguyễn Lê Anh Tuấn | 24120153 | Q5 (không ML), Q6 (ML), mã dùng chung | `@CattoMeowz` |
+| Võ Hoàng Phúc | 24120123 | Q1 (không ML), Q2 (ML), mục 3.1 thu thập dữ liệu | `@DoranUwU` |
+| Nguyễn Đức Duy Tân | 24120135 | Q3, Q4 (không ML), mục 3.2 khám phá dữ liệu | `@zetomis` |
 
-Link repo: https://github.com/CattoMeowz/LTKHDL---Final-Project
+Repo: https://github.com/CattoMeowz/LTKHDL---Final-Project
 
 ---
 
-## 2. Bảng Phân Công Nhiệm Vụ & Danh Sách 6 Câu Hỏi Nghiên Cứu
-Nhóm có sáu câu hỏi nghiên cứu, mỗi thành viên phụ trách hai câu. Q2 và Q6 sử dụng mô hình học máy.
+## 2. Phân công và danh sách câu hỏi
 
-| STT | Thành viên | Loại câu hỏi | Câu hỏi nghiên cứu | Tiêu chí chiều sâu | File Notebook phụ trách |
+Sáu câu hỏi, mỗi người hai câu. Q2 và Q6 dùng mô hình học máy.
+
+| Câu | Người phụ trách | Loại | Câu hỏi | Tiêu chí chiều sâu | Notebook |
 |:---:|:---|:---:|:---|:---:|:---|
-| **Q1** | **Võ Hoàng Phúc** (24120123) | Non-ML | Sau khi chuẩn hóa vai trò (Data Scientist, Data Engineer, Data Analyst), tỷ lệ kỹ năng mềm so với tổng kỹ năng khác nhau thế nào giữa các vai trò, và khác biệt đó có giữ nguyên giữa các quốc gia và các level không? | **D1, D3, D4, D5, D6** | `notebooks/02_analysis_q1_soft_skills_by_role.ipynb` |
-| **Q2** | **Võ Hoàng Phúc** (24120123) | **ML** | Từ bộ kỹ năng của một tin tuyển dụng, có thể dự đoán vai trò (Data Scientist, Data Engineer, Data Analyst) không? Kỹ năng nào phân biệt rõ nhất, và cặp vai trò nào dễ bị nhầm nhất? | **Đủ 6 yêu cầu ML** (Multiclass, Anti-leakage, GroupSplit, Pipeline, Tuning, Error, Interpretation) | `notebooks/03_ml_q2_predict_job_role.ipynb` |
-| **Q3** | **Nguyễn Đức Duy Tân** (24120135) | Non-ML | Số mục kỹ năng phân biệt trên mỗi tin chênh lệch bao nhiêu và theo chiều nào giữa Mid senior và Associate trong từng vai trò? Độ chênh có ý nghĩa thống kê và đáng kể về độ lớn không? | **D1, D3, D4, D5** (Ghép dữ liệu, số mục phân biệt, phân tầng, CI theo công ty và Cohen’s d) | `notebooks/02_analysis_q3_skill_count_by_seniority.ipynb` |
-| **Q4** | **Nguyễn Đức Duy Tân** (24120135) | Non-ML | Tỷ lệ yêu cầu Python, R, SQL, PowerBI, Tableau khác nhau thế nào giữa các phân khúc công ty, và ưu thế của Python so với R có đồng nhất khi phân tầng theo vai trò hoặc quốc gia truy vấn và khi đổi ngưỡng chia nhóm theo số tin đăng không? | **D1, D3, D4, D5, D6** (Ghép dữ liệu, chỉ báo công nghệ, phân tầng, CI theo công ty, kiểm tra độ nhạy) | `notebooks/02_analysis_q4_technology_demand_by_posting_volume.ipynb` |
-| **Q5** | **Nguyễn Lê Anh Tuấn** (24120153) | Non-ML | Độ dài và độ đa dạng từ vựng của mô tả tin tuyển dụng liên hệ thế nào với số mục kỹ năng trích xuất? Độ dài, số mục kỹ năng và tương quan độ dài–số mục khác nhau thế nào giữa nhóm công ty đăng nhiều và đăng ít? | **D1, D3, D4, D5, D6** (Ghép dữ liệu, TTR, điều chỉnh theo độ dài, bootstrap theo công ty, kiểm tra độ bền) | `notebooks/02_analysis_q5_description_length_vocabulary_and_skill_count.ipynb` |
-| **Q6** | **Nguyễn Lê Anh Tuấn** (24120153) | **ML** | Từ kỹ năng, vai trò và quốc gia, có dự đoán được job_level (Mid-Senior vs Associate) không, và kỹ năng nào tạo ranh giới rõ nhất giữa hai cấp bậc? | **Đủ 6 yêu cầu ML** (Binary classification, Anti-leakage, GroupSplit, Pipeline, Tuning, Error, Permutation) | `notebooks/03_ml_q6_predict_job_seniority.ipynb` |
+| Q1 | Võ Hoàng Phúc | Không ML | Sau khi chuẩn hóa vai trò (Data Scientist, Data Engineer, Data Analyst), tỉ trọng kỹ năng mềm trong danh sách kỹ năng khác nhau thế nào giữa ba vai trò, và khác biệt đó có giữ nguyên theo quốc gia và cấp bậc không? | D1, D3, D4, D5, D6 | `notebooks/02_analysis_q1_soft_skills_by_role.ipynb` |
+| Q2 | Võ Hoàng Phúc | ML | Từ bộ kỹ năng của một tin, đoán được vai trò (Data Scientist, Data Engineer, Data Analyst) không? Kỹ năng nào phân biệt rõ nhất, và cặp vai trò nào hay bị nhầm? | Đủ 6 yêu cầu ML | `notebooks/03_ml_q2_predict_job_role.ipynb` |
+| Q3 | Nguyễn Đức Duy Tân | Không ML | Số mục kỹ năng trên mỗi tin của Mid senior khác Associate bao nhiêu trong từng vai trò, và khác biệt đó có ý nghĩa thống kê và đáng kể về độ lớn không? | D1, D3, D4, D5 | `notebooks/02_analysis_q3_skill_count_by_seniority.ipynb` |
+| Q4 | Nguyễn Đức Duy Tân | Không ML | Tỉ lệ tin yêu cầu Python, R, SQL, Power BI, Tableau khác nhau thế nào giữa nhóm công ty đăng ít và đăng nhiều tin? Ưu thế của Python so với R còn giữ khi tách theo vai trò, quốc gia và khi đổi ngưỡng chia nhóm không? | D1, D3, D4, D5, D6 | `notebooks/02_analysis_q4_technology_demand_by_posting_volume.ipynb` |
+| Q5 | Nguyễn Lê Anh Tuấn | Không ML | Mô tả dài hơn và đa dạng từ vựng hơn có đi cùng nhiều mục kỹ năng hơn không, và mối liên hệ còn lại gì sau khi tính đến độ dài mô tả? | D1, D3, D4, D5, D6 | `notebooks/02_analysis_q5_description_length_vocabulary_and_skill_count.ipynb` |
+| Q6 | Nguyễn Lê Anh Tuấn | ML | Từ kỹ năng, tiêu đề và quốc gia truy vấn, đoán được tin nào yêu cầu tối đa 2 năm kinh nghiệm không, và có tốt hơn nhãn `job_level` của LinkedIn không? | Đủ 6 yêu cầu ML | `notebooks/03_ml_q6_predict_entry_friendly.ipynb` |
 
 ---
 
-## 3. Bộ Dữ Liệu & Khai Báo Tính Trung Thực Học Thuật (Academic Integrity)
+## 3. Bộ dữ liệu
 
-- **Tên dataset:** [Data Science Job Postings & Skills (2024)](https://www.kaggle.com/datasets/asaniczka/data-science-job-postings-and-skills)
-- **Tác giả bộ dữ liệu:** `asaniczka` (Kaggle). Tin tuyển dụng gốc đến từ LinkedIn.
-- **Phiên bản sử dụng:** Phiên bản 2, ngày 06/02/2024 theo [metadata Kaggle](https://www.kaggle.com/api/v1/datasets/view/asaniczka/data-science-job-postings-and-skills).
-- **Phê duyệt dataset:** Bộ dữ liệu đã được giảng viên duyệt qua form đăng ký dataset của lớp.
-- **Giấy phép:** [Open Data Commons Attribution License 1.0 (ODC-By)](https://opendatacommons.org/licenses/by/1-0/).
-- **Các nghiên cứu công khai hiện có:**
-  1. [Data Science Job Postings 2024 (Part I)](https://flazoukie.github.io/data-blog/posts/job_postings_analysis_part1.html) khám phá chức danh, công ty và địa điểm.
-  2. [DATA 607 Project 3 Part 2](https://rstudio-pubs-static.s3.amazonaws.com/1288002_4ef905097534407e8347030a53dac82a.html) thống kê kỹ năng theo chức danh, bang và cấp bậc.
-  3. [Text Clustering & Modelling](https://www.kaggle.com/code/adityalakkad/text-clustering-modelling/log) phân cụm văn bản mô tả công việc bằng BERTopic.
-- **Phạm vi và phương pháp phân tích của nhóm:**
-  - Phân tầng theo vai trò suy từ tiêu đề, quốc gia truy vấn hoặc nhóm công ty theo số tin đăng trong mẫu (Q1, Q3, Q4, Q5).
-  - Báo khoảng tin cậy bootstrap 95% theo công ty cho các chênh lệch và tương quan chính. Q3 bổ sung kích thước hiệu ứng Cohen’s *d*. Q4 báo tỷ số odds biên dưới dạng ước lượng điểm.
-  - Phân tích NLP kết hợp độ phong phú từ vựng (Type-Token Ratio) và điều chỉnh độ dài văn bản từ `job_summary` (Q5).
-  - Hai bài toán học máy Q2 (dự đoán vai trò bằng Linear SVM và Logistic Regression) và Q6 (dự đoán cấp bậc bằng Logistic Regression và Random Forest) đều tách train/test theo công ty, đóng gói tiền xử lý trong Pipeline, tinh chỉnh qua cross-validation trên train và phân tích lỗi cùng tầm quan trọng đặc trưng.
+- **Tên:** [Data Science Job Postings & Skills (2024)](https://www.kaggle.com/datasets/asaniczka/data-science-job-postings-and-skills), gồm ba CSV: `job_postings.csv`, `job_skills.csv`, `job_summary.csv`, nối với nhau bằng `job_link`.
+- **Tác giả:** `asaniczka` trên Kaggle. Tin gốc đến từ LinkedIn.
+- **Phiên bản dùng:** phiên bản 2, ngày 06/02/2024 ([metadata Kaggle](https://www.kaggle.com/api/v1/datasets/view/asaniczka/data-science-job-postings-and-skills)).
+- **Giấy phép:** [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/). Dùng được kèm ghi nguồn.
+- **Duyệt:** giảng viên đã duyệt dataset qua form đăng ký của lớp.
+- **Quy mô:** 12.217 tin, tin được ghi nhận từ 12 đến 17/01/2024.
+
+**Các phân tích công khai có sẵn trên dataset này, và điểm khác của nhóm:**
+1. [Data Science Job Postings 2024 (Part I)](https://flazoukie.github.io/data-blog/posts/job_postings_analysis_part1.html): khám phá chức danh, công ty, địa điểm. Nhóm không làm lại phần mô tả này.
+2. [DATA 607 Project 3 Part 2](https://rstudio-pubs-static.s3.amazonaws.com/1288002_4ef905097534407e8347030a53dac82a.html): thống kê kỹ năng theo chức danh, bang và cấp bậc. Nhóm hỏi về tỉ trọng kỹ năng mềm, kiểm định khác biệt và dự đoán, thay vì đếm tần suất.
+3. [Text Clustering & Modelling](https://www.kaggle.com/code/adityalakkad/text-clustering-modelling/log): phân cụm văn bản mô tả bằng BERTopic. Nhóm không phân cụm văn bản.
 
 ---
 
-## 4. Hướng Dẫn Cài Đặt & Chạy Dự Án (How to Run)
+## 4. Cách chạy
 
 ```bash
-# 1. Khởi tạo môi trường Conda
+# 1. Tạo môi trường
 conda env create -f environment.yml
 conda activate csc17104-project
 
 # 2. Tải dữ liệu từ Kaggle
 python src/download_data.py
 
-# 3. Mở Jupyter Lab và chạy các notebook theo thứ tự:
+# 3. Mở Jupyter và chạy lần lượt các notebook
 jupyter lab
 ```
 
-Trên Windows, chạy các lệnh từ PowerShell hoặc Miniconda Prompt ở thư mục gốc dự án.
-Nếu bước tải tự động gặp lỗi đăng nhập Kaggle, tải tệp ZIP từ trang dataset ở mục 3
-và đặt ba CSV sau vào `data/raw/`. Thư mục này được Git bỏ qua.
+Nếu bước tải tự động báo lỗi đăng nhập Kaggle, tải ZIP từ trang dataset (phiên bản 2) và đặt ba tệp `job_postings.csv`, `job_skills.csv`, `job_summary.csv` vào `data/raw/`. Git bỏ qua thư mục này.
 
-- `job_postings.csv`
-- `job_skills.csv`
-- `job_summary.csv`
+Trên Windows, chạy trong Miniconda Prompt hoặc PowerShell đã `conda activate`. Nếu `import numpy` hoặc scikit-learn tự thoát không báo lỗi, thư mục `Library\bin` của môi trường chưa nằm trong PATH; mở bằng Miniconda Prompt sẽ tránh được lỗi này.
 
-Trong JupyterLab, mở từng notebook và chọn **Restart Kernel and Run All Cells**.
-Bảy notebook đầu đọc dữ liệu gốc. Đọc notebook tổng kết ở cuối danh sách.
+Trong JupyterLab, mở từng notebook theo thứ tự dưới đây và chọn **Restart Kernel and Run All Cells**. Notebook Q6 chạy khoảng 4 phút.
 
-1. `notebooks/01_collection_exploration.ipynb` (Khám phá chung)
-2. `notebooks/02_analysis_q1_soft_skills_by_role.ipynb` (Phân tích Q1 - Phúc)
-3. `notebooks/02_analysis_q3_skill_count_by_seniority.ipynb` (Phân tích Q3 - Tân)
-4. `notebooks/02_analysis_q4_technology_demand_by_posting_volume.ipynb` (Phân tích Q4 - Tân)
-5. `notebooks/02_analysis_q5_description_length_vocabulary_and_skill_count.ipynb` (Phân tích Q5 - Tuấn)
-6. `notebooks/03_ml_q2_predict_job_role.ipynb` (Machine Learning Q2 - Phúc)
-7. `notebooks/03_ml_q6_predict_job_seniority.ipynb` (Machine Learning Q6 - Tuấn)
-8. `notebooks/04_summary_and_reflection.ipynb` (Tổng kết, chỉ gồm Markdown)
-
-`src/download_data.py` tải cố định phiên bản 2. Khi tải thủ công, chọn cùng phiên bản trên Kaggle. `environment.yml` cố định các phiên bản Python và thư viện trực tiếp đã được kiểm chứng trên Windows. Các phụ thuộc gián tiếp vẫn do Conda và pip giải quyết.
-
-Các hình PNG xuất từ Q6 được lưu trong `data/processed/figures/`.
+1. `notebooks/01_collection_exploration.ipynb`: thu thập và khám phá dữ liệu
+2. `notebooks/02_analysis_q1_soft_skills_by_role.ipynb`
+3. `notebooks/02_analysis_q3_skill_count_by_seniority.ipynb`
+4. `notebooks/02_analysis_q4_technology_demand_by_posting_volume.ipynb`
+5. `notebooks/02_analysis_q5_description_length_vocabulary_and_skill_count.ipynb`
+6. `notebooks/03_ml_q2_predict_job_role.ipynb`
+7. `notebooks/03_ml_q6_predict_entry_friendly.ipynb`
+8. `notebooks/04_summary_and_reflection.ipynb`: tổng kết, chỉ có chữ
 
 ---
 
-## 5. Tổng Kết và Phản Ánh
+## 5. Kết quả chính
 
-Mở [notebook tổng kết](notebooks/04_summary_and_reflection.ipynb) sau Q1–Q6 để xem các phát hiện, giới hạn và hướng mở rộng. Notebook tổng kết chỉ gồm nội dung đọc.
+Chi tiết, bảng và biểu đồ nằm trong từng notebook; phần tổng kết đầy đủ ở [notebook 04](notebooks/04_summary_and_reflection.ipynb).
 
-### 5.1. Kết quả chính
+1. **Phát hiện bất ngờ nhất (Q6): nhãn Associate của LinkedIn gần như không cho biết tin yêu cầu ít kinh nghiệm.** Trong 7.058 tin có ghi số năm kinh nghiệm, 986 tin yêu cầu tối đa 2 năm. 81,5% trong số đó mang nhãn *Mid senior* (CI 95% 76,9% đến 85,6%). Ngược lại 68,7% tin *Associate* vẫn đòi từ 3 năm. Trên công ty chưa thấy, nhãn `job_level` đoán tin "tối đa 2 năm" với AUC 0,554, gần ngẫu nhiên, còn Random Forest dùng kỹ năng, tiêu đề và quốc gia đạt AUC 0,880 (cao hơn 0,325, CI 95% 0,247 đến 0,388). Kết quả giữ nguyên khi đổi cách trích số năm và ngưỡng. [Q6](notebooks/03_ml_q6_predict_entry_friendly.ipynb)
+2. **Đường vào dễ nhất là Data Analyst (Q6).** Trong tập test, 30,4% tin Data Analyst yêu cầu tối đa 2 năm, so với 9,2% của Data Scientist và 5,3% của Data Engineer. Kỹ năng A/B testing, kiểm định giả thuyết đi cùng tin dễ vào. Scala, Kafka, GCP, Agile đi cùng tin khó vào. [Q6](notebooks/03_ml_q6_predict_entry_friendly.ipynb)
+3. **Nhãn cấp bậc cũng không khác nhiều về độ dài danh sách kỹ năng (Q3).** Mid senior nhiều hơn Associate 1,27 mục/tin (CI 95% từ -0,22 đến +2,93, Cohen's *d* = 0,101). Chỉ Data Analyst có CI không chứa 0: +2,52 mục/tin (+1,16 đến +4,09). Cùng với Q6, kết quả này cho thấy nhãn `job_level` mô tả tin kém. [Q3](notebooks/02_analysis_q3_skill_count_by_seniority.ipynb)
+4. **Kỹ năng mềm khác nhau giữa ba vai trò (Q1).** Trong 4.821 tin, tỉ trọng kỹ năng mềm trung bình là 5,07% ở Data Analyst, 3,82% ở Data Scientist, 1,83% ở Data Engineer. Thứ hạng giữ nguyên qua ba kiểm tra độ nhạy, trừ tầng truy vấn Australia, nơi Data Scientist đứng trên Data Analyst. [Q1](notebooks/02_analysis_q1_soft_skills_by_role.ipynb)
+5. **Python xuất hiện nhiều hơn R (Q4).** 38,94% tin có Python, 12,51% có R, chênh 26,42 điểm phần trăm (CI 95% 22,79 đến 30,73), và Python đứng trước R ở mọi ô phân tầng. Ở nhóm công ty đăng nhiều tin, chênh lệch giảm từ 42,45 xuống 22,43 điểm phần trăm sau khi bỏ công ty đăng trên 100 tin. [Q4](notebooks/02_analysis_q4_technology_demand_by_posting_volume.ipynb)
+6. **Độ dài mô tả giải thích phần lớn quan hệ giữa độ đa dạng từ vựng và số kỹ năng (Q5).** Tương quan hạng giữa TTR và số kỹ năng là -0,376, về -0,011 (CI 95% -0,047 đến +0,024) sau khi trừ ảnh hưởng của độ dài. [Q5](notebooks/02_analysis_q5_description_length_vocabulary_and_skill_count.ipynb)
+7. **Dự đoán vai trò từ kỹ năng (Q2).** Linear SVM đạt Macro-F1 0,859 trên công ty chưa thấy (baseline 0,223). Data Analyst và Data Scientist là cặp bị nhầm nhiều nhất. [Q2](notebooks/03_ml_q2_predict_job_role.ipynb)
 
-1. **Phát hiện bất ngờ nhất (Q5).** Trên 12.211 tin, mô tả dài hơn có xu hướng đi cùng nhiều mục kỹ năng hơn (Spearman **+0,447**). Tương quan âm giữa độ đa dạng từ vựng (TTR) và số mục kỹ năng yếu đi sau khi xét độ dài mô tả, hệ số chuyển từ **−0,376** sang **−0,011** (CI 95% từ **−0,047 đến +0,024**). Trên cùng 11.940 tin có ít nhất 100 token, hệ số này là **−0,340** với TTR toàn văn và **+0,003** với TTR tính trên 100 token đầu. Hai phép kiểm tra đều cho thấy việc xử lý độ dài ảnh hưởng mạnh đến cách đọc tương quan thô. [Q5](notebooks/02_analysis_q5_description_length_vocabulary_and_skill_count.ipynb)
-2. **Kỹ năng mềm khác nhau giữa ba vai trò (Q1).** Trong 4.821 tin, tỷ trọng mục kỹ năng mềm trung bình là **5,07%** ở Data Analyst, **3,82%** ở Data Scientist và **1,83%** ở Data Engineer. Thứ hạng toàn mẫu giữ nguyên qua cả ba kiểm tra độ nhạy. Data Scientist đứng trên Data Analyst trong tầng truy vấn Australia, với 121 tin cho cả ba vai trò. [Q1](notebooks/02_analysis_q1_soft_skills_by_role.ipynb)
-3. **Chênh lệch số mục kỹ năng theo cấp bậc thay đổi theo vai trò (Q3).** Trung bình Mid senior cao hơn Associate **1,27 mục/tin** trên toàn mẫu (CI 95% từ **−0,22 đến +2,93**, Cohen’s *d* **0,101**). Trong ba vai trò cốt lõi, Data Analyst có chênh lệch **+2,52 mục/tin**, với CI 95% từ **+1,16 đến +4,09**. Hai vai trò còn lại có khoảng tin cậy chứa 0. [Q3](notebooks/02_analysis_q3_skill_count_by_seniority.ipynb)
-4. **Python xuất hiện thường xuyên hơn R trong mẫu (Q4).** Tỷ lệ là **38,94%** với Python và **12,51%** với R, chênh **+26,42 điểm phần trăm** (CI 95% từ **+22,79 đến +30,73**). Python vẫn đứng trước R ở 9/9 ô kết hợp ba vai trò trọng tâm với ba nhóm đăng tin và 12/12 ô quốc gia truy vấn × nhóm đăng tin. Trong nhóm đăng ít nhất 50 tin, mức chênh giảm từ **42,45** xuống **22,43 điểm phần trăm** sau khi loại các công ty có hơn 100 tin. [Q4](notebooks/02_analysis_q4_technology_demand_by_posting_volume.ipynb)
-5. **Kết quả dự đoán vai trò (Q2) và cấp bậc (Q6).** Trên các công ty giữ riêng để kiểm tra, Linear SVM dự đoán vai trò đạt Macro-F1 **0,859** (baseline đa số **0,223**). Data Analyst và Data Scientist là cặp bị nhầm nhiều nhất, với 48 lỗi hai chiều trong 796 tin test. Random Forest dự đoán cấp bậc đạt Macro-F1 **0,533** (baseline **0,475**). Với Associate, precision là **15,8%** và recall là **43,5%** tại ngưỡng mặc định. Q6 còn ở mức thử nghiệm, với 622 tin Mid senior bị dự đoán thành Associate trên test. [Q2](notebooks/03_ml_q2_predict_job_role.ipynb) · [Q6](notebooks/03_ml_q6_predict_job_seniority.ipynb)
+**Giới hạn chung.** Dữ liệu chỉ kéo dài 6 ngày, 84% tin đến từ truy vấn ở Mỹ, và cột `search_country` là nước của truy vấn, không phải nơi làm việc. Danh sách kỹ năng do hệ thống trích tự động từ mô tả, nên số mục kỹ năng phản ánh cả cách trích. Chi tiết từng giới hạn nằm ở cuối mỗi notebook.
 
-### 5.2. Giới hạn
+---
 
-- **Dữ liệu.** Nguồn gồm tin LinkedIn được ghi nhận từ 12–17/01/2024. **84,24%** tin gốc đến từ truy vấn tại Mỹ. Quốc gia truy vấn có thể khác nơi làm việc thực tế. Số tin theo tên công ty phản ánh mức độ xuất hiện trong cửa sổ thu thập và có thể chịu ảnh hưởng của đơn vị đăng lại. [Khám phá dữ liệu](notebooks/01_collection_exploration.ipynb)
-- **Đo lường và phân tích.** Số mục kỹ năng phụ thuộc vào cách trích xuất từ mô tả. Tỷ trọng kỹ năng mềm phụ thuộc vào từ điển đối chiếu. TTR phụ thuộc độ dài và phép điều chỉnh của Q5 xử lý quan hệ tuyến tính trên thang hạng. Bootstrap theo công ty phản ánh sự phụ thuộc giữa tin cùng công ty. Khác biệt về cơ cấu mẫu và bản đăng chéo giữa các đơn vị vẫn có thể ảnh hưởng đến kết quả. [Q1](notebooks/02_analysis_q1_soft_skills_by_role.ipynb) · [Q4](notebooks/02_analysis_q4_technology_demand_by_posting_volume.ipynb) · [Q5](notebooks/02_analysis_q5_description_length_vocabulary_and_skill_count.ipynb)
-- **Phạm vi mô hình.** Q2 đánh giá khả năng dự đoán ba nhãn suy từ tiêu đề. Q6 đánh giá khả năng tái hiện hai nhãn cấp bậc của nguồn, trong đó Associate chỉ chiếm **9,51%** tập test. Chia theo công ty kiểm tra khả năng áp dụng cho công ty chưa thấy trong cùng đợt thu thập. Khả năng áp dụng sang thời điểm, nền tảng hoặc thị trường khác cần dữ liệu kiểm tra riêng. [Q2](notebooks/03_ml_q2_predict_job_role.ipynb) · [Q6](notebooks/03_ml_q6_predict_job_seniority.ipynb)
+## 6. Phản ánh cá nhân
 
-### 5.3. Hướng mở rộng
+### Võ Hoàng Phúc (Q1, Q2)
 
-1. **Rà nhãn và bản đăng lại trên một mẫu phân tầng.** Đối chiếu vai trò và cấp bậc với tiêu đề cùng mô tả. Kiểm tra riêng nhóm Q2 dễ nhầm và các dự đoán Associate sai ở Q6. Đối chiếu danh sách kỹ năng trích xuất với nội dung gốc để xem những mục nào bị bỏ sót hoặc gộp sai.
-2. **Thu thập thêm các đợt dữ liệu và giữ một đợt mới làm tập kiểm tra.** Kiểm tra xu hướng Python–R theo nhóm quốc gia và thời gian. Với Q2 và Q6, cố định pipeline trước khi đánh giá trên đợt sau, rồi báo chỉ số theo vai trò và cấp bậc.
-3. **Đo lại độ đa dạng từ vựng trên các đoạn có cùng số token.** Lấy nhiều đoạn cùng độ dài trong từng mô tả để kiểm tra kết quả Q5 khi thành phần văn bản thay đổi. So sánh các hệ số trên cùng tập tin để giữ thành phần mẫu ổn định.
+_Chưa viết._
 
-### 5.4. Phản ánh cá nhân
+### Nguyễn Đức Duy Tân (Q3, Q4)
 
-#### Võ Hoàng Phúc · Q1 và Q2
+_Chưa viết._
 
-Khó khăn của Q1–Q2 là xác định nhãn vai trò và cách đếm kỹ năng từ văn bản có nhiều biến thể. Truy vấn tìm kiếm có thể chứa tên nghề ngoài ba vai trò nghiên cứu, còn các mục như `communication` và `communication skills` có thể làm thay đổi tỷ trọng kỹ năng mềm. Bản phân tích đối chiếu truy vấn với chức danh, suy vai trò bằng cụm từ cụ thể, rồi kiểm tra lại kết quả khi đổi từ điển, gộp mục kỹ năng lặp và gộp tin nghi đăng lại.
+### Nguyễn Lê Anh Tuấn (Q5, Q6)
 
-Ở Q2, mẫu được khử bộ kỹ năng trùng trước khi chia train/test theo công ty. Cách chia này giúp đánh giá khả năng dự đoán trên tin từ công ty chưa thấy. Phân tích các lỗi Data Analyst–Data Scientist bổ sung cách đọc điểm Macro-F1 bằng nội dung công việc. Bài học từ hai câu là cần kiểm tra cách tạo nhãn và định nghĩa đại lượng trước khi diễn giải khác biệt giữa các nhóm.
-
-Antigravity hỗ trợ giải thích ODC-By và thiên lệch thu thập dữ liệu cho mục 3.1. Codex trực tiếp bổ sung và sửa bootstrap của Q1, Pipeline, phân tích lỗi và hệ số của Q2. ChatGPT đã hiệu đính câu hỏi, đơn vị đo và diễn giải. Chi tiết nằm trong [nhật ký LLM](LLM_USAGE.md).
-
-#### Nguyễn Đức Duy Tân · Q3 và Q4
-
-Q3–Q4 cần xử lý sự phụ thuộc giữa nhiều tin cùng công ty. Với Q3, chênh lệch gộp giữa hai cấp bậc thay đổi khi xét từng vai trò. Với Q4, Python và R có thể cùng xuất hiện trong một tin, nên khi lấy mẫu cần giữ hai chỉ báo đi cùng tin đó. Bản phân tích vì vậy dùng bootstrap theo công ty và báo cả độ lớn chênh lệch lẫn khoảng tin cậy.
-
-Việc so sánh theo vai trò, quốc gia truy vấn và các ngưỡng nhóm đăng tin giúp kiểm tra kết luận phụ thuộc vào cơ cấu mẫu đến đâu. Khi loại công ty có hơn 100 tin, chênh lệch Python–R của nhóm đăng nhiều giảm từ 42,45 còn 22,43 điểm phần trăm. Bài học rút ra là một chênh lệch toàn mẫu cần được đọc cùng đơn vị quan sát, cỡ mẫu và kết quả phân tầng.
-
-Antigravity được dùng để hỏi về Cohen’s d, bootstrap, odds ratio, kiểm tra trùng và ngoại lai. Trao đổi về CI theo Woolf và chi-square thuộc bản Q4 thử nghiệm. ChatGPT đã trực tiếp sửa phần khám phá, báo số tin, phương pháp và diễn giải của Q3–Q4, như ghi trong [nhật ký LLM](LLM_USAGE.md).
-
-#### Nguyễn Lê Anh Tuấn · Q5 và Q6
-
-Khó khăn của Q5 là phân biệt mối liên hệ giữa TTR và số mục kỹ năng với ảnh hưởng của độ dài mô tả. Bản phân tích làm sạch dòng giao diện, đếm số token, tính tương quan hạng riêng phần theo độ dài và kiểm tra TTR trên 100 token đầu của cùng tập tin. Hệ số chuyển từ −0,376 sang −0,011 sau khi xét độ dài, cho thấy cần xét độ dài trước khi diễn giải mối liên hệ TTR–số mục kỹ năng.
-
-Ở Q6, lớp Associate ít xuất hiện nên accuracy có thể che các lỗi quan trọng. Bản phân tích so sánh hai mô hình với baseline, chọn tham số bằng CV theo công ty trên train, rồi xem precision, recall và ví dụ dự đoán sai. Bài học từ hai câu là cần đối chiếu kết quả với cách tạo đặc trưng và mục đích sử dụng. Mô hình cấp bậc có nhiều ca báo nhầm, nên kết quả hiện tại cần được người đọc rà lại theo từng tin.
-
-Antigravity hỗ trợ tìm hiểu Spearman, TTR, bootstrap, Pipeline và tổ chức dự án. ChatGPT trực tiếp sửa mã, biểu đồ, phương pháp, diễn giải của Q5–Q6 và tài liệu. Phạm vi hỗ trợ cùng cách kiểm chứng được ghi trong [nhật ký LLM](LLM_USAGE.md).
+Ở Q5, ban đầu tương quan hạng giữa độ đa dạng từ vựng (TTR) và số mục kỹ năng là -0,376, nhìn qua dễ hiểu nhầm là tin đa dạng từ vựng hơn lại ít kỹ năng hơn. Khi kiểm soát độ dài mô tả (tương quan hạng riêng phần và thử trên cửa sổ 100 token đầu), hệ số giảm về -0,011 (CI 95% chứa 0), cho thấy mối liên hệ ban đầu chỉ là hiệu ứng do độ dài văn bản. Sang Q6, mô hình ban đầu dự đoán `job_level` cho kết quả yếu; sau khi làm lại câu hỏi sang dự đoán tin yêu cầu tối đa 2 năm kinh nghiệm trích từ mô tả (`src/experience.py`), mình thấy rõ nguyên nhân: 81,5% tin đòi tối đa 2 năm vẫn mang nhãn Mid senior, và `job_level` chỉ đạt AUC 0,554 trên công ty chưa thấy so với 0,880 của Random Forest. Đọc mẫu tin trích số năm kinh nghiệm cũng giúp mình thấy giới hạn của regex khi mô tả có nhiều phương án bằng cấp. Mình dùng Antigravity, ChatGPT để tham khảo tổ chức `src/`, thiết kế `Pipeline`/`GroupShuffleSplit`, xây dựng bản Q6 mới và rà soát lại văn phong báo cáo; sau đó tự chạy lại notebook và kiểm tra đối chiếu số liệu cùng mẫu đọc tay.

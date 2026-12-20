@@ -46,6 +46,6 @@ def merge_job_skills(postings: pd.DataFrame, skills: pd.DataFrame) -> pd.DataFra
     if left.isna().any() or right.isna().any():
         raise ValueError("job_link contains missing keys.")
     joined = postings.merge(skills, on="job_link", how="inner", validate="one_to_one")
-    print(f"Ghép {len(left):,} tin × {len(right):,} bản kỹ năng → {len(joined):,} tin.")
+    print(f"Ghép {len(left):,} tin × {len(right):,} bản kỹ năng, thu được {len(joined):,} tin.")
     print(f"Chỉ có ở bảng tin: {(~left.isin(right)).sum():,}. Chỉ có ở bảng kỹ năng: {(~right.isin(left)).sum():,}.")
     return joined

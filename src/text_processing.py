@@ -98,24 +98,3 @@ def extract_nlp_metrics(text: str) -> dict:
         "unique_words": unique_words,
         "ttr": ttr
     }
-
-
-def extract_years_experience(text: str, strict: bool = True) -> float:
-    """Extract required years of experience from job summary text."""
-    if not isinstance(text, str) or not text.strip():
-        return np.nan
-    
-    if strict:
-        pattern = r"(?:(?:at\s+least|minimum|min|with)\s+)?(\d{1,2})(?:\+|\s*-\s*\d{1,2})?\s*(?:years?|yrs?)(?:\s+of)?\s+(?:experience|exp)"
-        match = re.search(pattern, text, re.IGNORECASE)
-        if match:
-            val = float(match.group(1))
-            return val if val <= 20 else np.nan
-    else:
-        pattern = r"(\d{1,2})\+?\s*(?:to|-)?\s*(?:\d{1,2})?\s*(?:years?|yrs?)"
-        match = re.search(pattern, text, re.IGNORECASE)
-        if match:
-            val = float(match.group(1))
-            return val if val <= 20 else np.nan
-            
-    return np.nan
