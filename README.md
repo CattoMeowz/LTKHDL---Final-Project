@@ -102,7 +102,11 @@ Trong quá trình làm bài, em dùng Antigravity hỗ trợ giải thích ODC-B
 
 ### Nguyễn Đức Duy Tân (Q3, Q4)
 
-_Chưa viết._
+Ở mục khám phá dữ liệu (mục 3.2), kiểm tra kỹ giúp mình phát hiện sớm dòng giao diện thừa (`Show more/Show less`), tin nghi đăng lại theo `(job_title, company, job_location)` và phân phối lệch phải của `skill_count`. Sang Q3, do cỡ mẫu giữa hai cấp bậc lệch mạnh (Associate chỉ có 96 tin Data Scientist, 97 tin Data Engineer) và tin cùng công ty dễ lặp mẫu, việc chuyển sang bootstrap theo công ty kèm Cohen's *d* cho thấy chênh lệch toàn mẫu (+1,27 mục/tin, CI 95% từ -0,22 đến +2,93, *d* = +0,101) chưa rõ chiều; chỉ Data Analyst có CI không chứa 0 (+2,52 mục/tin).
+
+Ở Q4, ngoài việc chuẩn hóa kỹ năng để tránh khớp nhầm `r` và gộp `power bi`/`powerbi`, bước kiểm tra độ bền mang lại phát hiện rõ nhất: hiệu Python - R của nhóm Large giảm từ 42,45 xuống 22,43 điểm phần trăm khi bỏ 6 công ty đăng trên 100 tin, về gần mức của Medium và Small. Bài học rút ra là luôn kiểm tra sự chi phối của vài công ty lớn, cỡ mẫu từng tầng và giới hạn đo lường trước khi kết luận.
+
+Mình dùng Antigravity tham khảo Cohen's *d*, bootstrap theo công ty, cách rà tin nghi đăng lại và odds ratio; dùng ChatGPT và Codex rà soát mục 3.2 cùng phần diễn giải Q3, Q4, rồi tự chạy lại notebook trên CSV gốc để đối chiếu số liệu.
 
 ### Nguyễn Lê Anh Tuấn (Q5, Q6)
 
