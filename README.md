@@ -94,7 +94,11 @@ Chi tiết, bảng và biểu đồ nằm trong từng notebook; phần tổng k
 
 ### Võ Hoàng Phúc (Q1, Q2)
 
-_Chưa viết._
+Khó khăn của về câu hỏi q1, q2 là xác định nhãn vai trò và cách đếm kỹ năng từ văn bản có nhiều cách diễn đạt. Trong đó, truy vấn tìm kiếm có thể chứa tên nghề ngoài ba vai trò nghiên cứu, còn các mục như `communication` và `communication skills` có thể làm thay đổi tỷ trọng kỹ năng mềm. Để giải quyết vấn đề đó, em phân tích đối chiếu truy vấn với chức danh, suy vai trò bằng cụm từ cụ thể, rồi kiểm tra lại kết quả khi đổi từ điển, gộp mục kỹ năng lặp và gộp tin nghi đăng lại.
+
+Ở Q2, mẫu được khử bộ kỹ năng trùng trước khi chia dữ liệu để train và test theo công ty. Cách chia này giúp đánh giá khả năng dự đoán trên tin từ công ty chưa thấy. Phân tích các lỗi Data Analyst–Data Scientist bổ sung cách đọc điểm Macro-F1 bằng nội dung công việc. Bài học từ hai câu này là cần kiểm tra cách tạo nhãn và định nghĩa đại lượng trước khi diễn giải khác biệt giữa các nhóm dữ liệu.
+
+Trong quá trình làm bài, em dùng Antigravity hỗ trợ giải thích ODC-By và thiên lệch thu thập dữ liệu cho mục khám phá dữ liệu. Codex gợi ý cho việc bổ sung và sửa bootstrap của Q1 để đạt kết quả tốt hơn, hỗ trợ thiết kế Pipeline, phân tích lỗi và hệ số của Q2. 
 
 ### Nguyễn Đức Duy Tân (Q3, Q4)
 
